@@ -4349,6 +4349,16 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
   });
 })();
   </script>
+  <script>
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("#btnDoLogin");
+    if (!btn) return;
+    const u = document.getElementById("loginUser")?.value || "";
+    const p = document.getElementById("loginPass")?.value || "";
+    alert("TIK_OK | mail:" + (u ? "var" : "yok") + " | pass:" + (p ? "var" : "yok"));
+  }, true);
+</script>
+
   <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
