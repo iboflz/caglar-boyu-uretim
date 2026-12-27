@@ -4458,6 +4458,28 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
       if (user && user.emailVerified) modal?.classList.add("hidden");
     });
   }
+    document.addEventListener("click", (e) => {
+    const pBtn = e.target.closest("#btnProfile, #profileBtn, #openProfile, [data-open='modalProfile'], [data-target='modalProfile']");
+    if (pBtn) {
+      const m = document.getElementById("modalProfile");
+      if (m) {
+        e.preventDefault();
+        m.classList.remove("hidden");
+        m.style.display = "flex";
+      }
+    }
+
+    const lBtn = e.target.closest("#btnLeaderboard, #leaderboardBtn, [data-open='modalLeaderboard'], [data-target='modalLeaderboard']");
+    if (lBtn) {
+      const m = document.getElementById("modalLeaderboard");
+      if (m) {
+        e.preventDefault();
+        m.classList.remove("hidden");
+        m.style.display = "flex";
+      }
+    }
+  }, true);
+
 </script>
 
 </body>
