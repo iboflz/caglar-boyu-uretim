@@ -4193,7 +4193,7 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
       if (user && user.emailVerified) {
         currentUser = user;
         try {
-          const snap = await getDoc(doc(db, "players", user.uid));
+          const snap = await getDoc(doc(db, "oyuncular", user.uid));
           bridge.applySaveData(snap.exists() ? snap.data() : null, user.displayName || user.email.split("@")[0]);
         } catch (e) {
           bridge.applySaveData(null, user.displayName || user.email.split("@")[0]);
@@ -4522,6 +4522,50 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
       };
     });
   };
+  const dbInstance = typeof app !== "undefined" ? getFirestore(app) : getFirestore();
+  const authInstance = typeof auth !== "undefined" ? auth : getAuth();
+
+  async function savePlayerProgressToFirestore(overrideState = null) {
+    const user = authInstance?.currentUser;
+    if (!user) return;
+
+        const bridgeData =
+      typeof window.__GAME_STATE_BRIDGE?.getSaveData === "function"
+        ? window.__GAME_STATE_BRIDGE.getSaveData()
+        : {};
+    const st = overrideState || bridgeData || {};
+
+    const discoveredList = Array.isArray(st.discovered)
+      ? st.discovered
+      : st.discovered instanceof Set
+        ? Array.from(st.discovered)
+        : [];
+
+    const movesValue = Number(st.moves ?? st["hareket eder"] ?? 0);
+    const playerName =
+      st.playerName ||
+      st.oyuncuAdi ||
+      user.displayName ||
+      (user.email ? user.email.split("@")[0] : "Oyuncu");
+
+    await setDoc(
+      doc(dbInstance, "oyuncular", user.uid),
+      {
+        uid: user.uid,
+        oyuncuAdi: playerName,
+        kesfedildi: discoveredList,
+        "hareket eder": movesValue,
+        updatedAt: Date.now()
+      },
+      { merge: true }
+    );
+  }
+
+  window.__FIREBASE_SAVE_PROGRESS = savePlayerProgressToFirestore;
+
+  window.addEventListener("beforeunload", () => {
+    savePlayerProgressToFirestore().catch(() => {});
+  });
 
 </script>
 
