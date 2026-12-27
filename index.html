@@ -652,27 +652,31 @@
       align-items: center;
       justify-content: center;
     }
-    #shelfContainer {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 2px 1px;
-    }
-    .shelf-slot {
-      position: relative;
-      flex: 1 0 50px;
-      max-width: 68px;
-      height: 52px;
-      border-radius: 10px;
-      background: rgba(34, 34, 34, 0.65);
-      border: 1.5px dashed #525252;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
+#shelfContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  padding: 2px 1px;
+}
+.shelf-slot {
+  position: relative;
+  flex: 0 0 54px;
+  max-width: 68px;
+  height: 52px;
+  border-radius: 10px;
+  background: rgba(34, 34, 34, 0.65);
+  border: 1.5px dashed #525252;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-x;
+}
     .shelf-slot.filled {
       background: #2b2b2b;
       border: 1.5px solid rgba(251, 191, 36, 0.65);
@@ -1356,21 +1360,28 @@
     </div>
   </div>
 
-  <!-- MODAL: NASIL OYNANIR -->
+    <!-- MODAL: NASIL OYNANIR -->
   <div id="modalHelp" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width:420px;">
+    <div class="modal-box" style="max-width:440px;">
       <div class="modal-head">
-        <h2>Nasıl Oynanır?</h2>
+        <h2>? Oyun Rehberi &amp; Nasıl Oynanır?</h2>
         <button class="modal-close" data-close="modalHelp">✕</button>
       </div>
       <div class="modal-body scroll" style="font-size:12.5px;line-height:1.55;color:#cbd5e1;display:flex;flex-direction:column;gap:8px;">
-        <p><strong style="color:#fcd34d;">1. Envanter:</strong> Sol kenardaki <em>Envanter</em> sekmesine dokun. Üstteki kutudan çağını (<em>Tümü</em> veya <em>Taş Çağı</em>) seçebilirsin. Elementlere bastıkça adet artar (x1, x2...). <em>Ekle</em> ile alt rafa aktarılır ve panel otomatik kapanır.</p>
-        <p><strong style="color:#fcd34d;">2. İkili Üretim:</strong> Raftaki malzemeleri <em>Üretim Tezgahı</em>na sürükle. İki uyumlu öğeyi üst üste bırakırsan yeni element keşfedersin!</p>
-        <p><strong style="color:#fcd34d;">3. Çoklu Üretim:</strong> 3 ve 4 malzemeli tarifler (ör. <em>Kamp Ateşi, Bitki, Kerpiç Tuğla, Dikilitaş</em>) için üst şeritteki <em>Çoklu Üretim</em> panelini açıp öğeleri sürükle ve <em>Üret</em> butonuna bas.</p>
-        <p><strong style="color:#fcd34d;">4. Temizle & Çöp:</strong> Sağ alt köşede normalde tezgahı temizleyen <em>Temizle</em> butonu durur. Bir öğe sürüklediğinde yerinde <em>Çöp</em> belirir.</p>
+        <p style="background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.4);border-radius:8px;padding:8px 10px;color:#fde68a;">
+          <strong>Çağlar Boyu Üretim Nedir?</strong> Taş, Su, Toprak ve Hava ile başlayıp elementleri birleştirerek insanlık tarihindeki <strong>668 öğeyi</strong> keşfettiğin bir üretim oyunudur. Her keşif seni yeni çağlara taşır!
+        </p>
+        <p><strong style="color:#fcd34d;">1. Envanter &amp; Malzeme Rafı:</strong> Sol kenardaki <em>Envanter</em> sekmesine dokun. Üstten çağı (<em>Taş Devri, Maden Çağı vb.</em>) seçebilir veya arama yapabilirsin. Elementlere bastıkça adet artar; <em>Ekle</em> dediğinde alt kısımdaki 12 slotlu <em>Malzeme Rafı</em>na aktarılır. Mobilde rafı sağa-sola kaydırıp istediğin elementi yukarı doğru tezgaha sürükleyebilirsin.</p>
+        <p><strong style="color:#fcd34d;">2. İkili Üretim:</strong> Raftaki malzemeleri <em>Üretim Tezgahı</em>na sürükle. İki uyumlu öğeyi üst üste bıraktığında yeni bir element keşfedersin! Yanlış birleşme olursa öğeler kırmızı sallanıp geri döner.</p>
+        <p><strong style="color:#fcd34d;">3. Çoklu Üretim (3–6 Malzeme):</strong> 3 veya daha fazla malzemeli tarifler için üst şeritteki <em>Çoklu Üretim</em> panelini aç. Gerekli öğeleri slotlara sürükleyip <em>Üret</em> butonuna bas.</p>
+        <p><strong style="color:#fcd34d;">4. Parçala (🔨):</strong> Tezgahın sol altındaki <em>Parçala</em> alanının üzerine herhangi bir elementi sürükleyip bırakırsan, o elementin üretildiği alt parçalarına ayrılmasını sağlayabilirsin.</p>
+        <p><strong style="color:#fcd34d;">5. Temizle &amp; Çöp (🗑️):</strong> Sağ alt köşedeki <em>Temizle</em> butonu tezgahı tek dokunuşla boşaltır. Bir öğeyi sürüklerken aynı yerde <em>Çöp</em> belirir; sadece o öğeyi silmek için üzerine bırakabilirsin.</p>
+        <p><strong style="color:#fcd34d;">6. Hava Durumu, Koleksiyon &amp; Çağlar:</strong> Üst bardaki hava durumu her <strong>5 hamlede bir</strong> değişir. Sol üstteki <em>📜 (4/668)</em> butonundan koleksiyonunu açıp keşfettiğin öğelerin açıklamalarına ve tariflerine bakabilirsin. <em>Çağlar</em> menüsünden kilidi açılan çağlar arasında geçiş yapabilirsin.</p>
+        <p><strong style="color:#fcd34d;">7. Profil, Başarımlar &amp; Sıralama:</strong> <em>Profil (👤)</em> bölümünden madalyalarını, başarımlarını ve açtığın özel profil resimlerini görebilirsin. <em>Sıralama (🏆)</em> ile diğer oyuncularla yarışabilir, <em>Ayarlar (⚙️)</em> kısmından ses, titreşim ve müziği yönetebilirsin.</p>
       </div>
     </div>
   </div>
+
 
   <!-- MODAL: SIRALAMA -->
   <div id="modalLeaderboard" class="modal-backdrop hidden">
@@ -2596,7 +2607,39 @@
             const item = ITEM_MAP[slot.key];
             div.className = "shelf-slot filled" + (item.epic ? " epic" : "");
             div.innerHTML = `${item.svg}<span class="s-name">${item.name}</span><span class="s-count">${slot.count}</span>`;
-            div.addEventListener("pointerdown", e => startDrag(e, { type: "shelf", index: idx, key: slot.key }));
+                  div.addEventListener("pointerdown", e => {
+        if (e.pointerType === "mouse") {
+          startDrag(e, { type: "shelf", index: idx, key: slot.key });
+          return;
+        }
+        const startX = e.clientX;
+        const startY = e.clientY;
+        let moved = false;
+
+        const onMove = ev => {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (!moved && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+            moved = true;
+            cleanup();
+            startDrag(ev, { type: "shelf", index: idx, key: slot.key });
+          } else if (Math.abs(dx) > 10 && Math.abs(dx) >= Math.abs(dy)) {
+            moved = true;
+            cleanup();
+          }
+        };
+
+        const cleanup = () => {
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", cleanup);
+          window.removeEventListener("pointercancel", cleanup);
+        };
+
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", cleanup);
+        window.addEventListener("pointercancel", cleanup);
+      });
+
           } else {
             div.className = "shelf-slot";
           }
@@ -3286,19 +3329,41 @@
         triggerVibrate(15);
       });
       document.getElementById("btnHelp").addEventListener("click", () => openModal("modalHelp"));
-      document.getElementById("btnLeaderboard").addEventListener("click", () => {
-        const players = [
-          
-          { name: state.playerName + " (Sen)", count: state.discovered.size, moves: state.moves, isMe: true }
-        ].sort((a, b) => b.count - a.count || a.moves - b.moves);
-        const meAvSvg = (typeof selectedAvatarId !== "undefined" && selectedAvatarId && typeof AVATAR_ICONS !== "undefined" && AVATAR_ICONS[selectedAvatarId]) ? AVATAR_ICONS[selectedAvatarId] : "👤";
-        document.getElementById("leaderboardList").innerHTML = players.map((p, i) => {
-          const m = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
-          const avHtml = p.isMe ? `<span class="lb-avatar">${meAvSvg}</span>` : `<span class="lb-avatar">👤</span>`;
-          return `<div class="lb-item ${p.isMe ? "me" : ""}"><span style="display:inline-flex;align-items:center;gap:6px;">${m} ${avHtml} ${p.name}</span><span>${p.count}/${ALL_DATA.length} • ${p.moves} hamle</span></div>`;
-        }).join("");
-        openModal("modalLeaderboard");
-      });
+      document.getElementById("btnLeaderboard").addEventListener("click", async () => {
+  const lbEl = document.getElementById("leaderboardList");
+  lbEl.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:16px;">Sıralama yükleniyor...</div>`;
+  openModal("modalLeaderboard");
+
+  let players = null;
+  if (typeof window.__FIREBASE_GET_LEADERBOARD === "function") {
+    players = await window.__FIREBASE_GET_LEADERBOARD();
+  }
+
+  if (!players || !players.length) {
+    players = [
+      { name: state.playerName + " (Sen)", count: state.discovered.size, moves: state.moves, isMe: true }
+    ];
+  } else {
+    players = players.map(p => ({
+      ...p,
+      name: p.isMe ? (state.playerName + " (Sen)") : p.name,
+      count: p.isMe ? Math.max(p.count, state.discovered.size) : p.count,
+      moves: p.isMe ? Math.max(p.moves, state.moves) : p.moves
+    }));
+  }
+
+  players.sort((a, b) => b.count - a.count || a.moves - b.moves);
+
+  const meAvSvg = (typeof selectedAvatarId !== "undefined" && selectedAvatarId && typeof AVATAR_ICONS !== "undefined" && AVATAR_ICONS[selectedAvatarId]) ? AVATAR_ICONS[selectedAvatarId] : null;
+
+  lbEl.innerHTML = players.map((p, i) => {
+    const m = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`;
+    const avSvg = p.isMe ? meAvSvg : (p.avatarId && typeof AVATAR_ICONS !== "undefined" && AVATAR_ICONS[p.avatarId] ? AVATAR_ICONS[p.avatarId] : null);
+    const avHtml = avSvg ? `<span class="lb-avatar">${avSvg}</span>` : `<span class="lb-avatar">👤</span>`;
+    return `<div class="lb-item ${p.isMe ? "me" : ""}"><span style="display:inline-flex;align-items:center;gap:6px;"><span>${m}</span>${avHtml}<span>${p.name}</span></span><span>${p.count} keşif</span></div>`;
+  }).join("");
+});
+
 
       // PROFİL & MADALYALAR
       const profileMainView = document.getElementById("profileMainView");
@@ -3737,19 +3802,35 @@
         profileMainView.classList.remove("hidden");
       });
       document.querySelectorAll("[data-prof-action]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const act = btn.dataset.profAction;
-          if (act === "Profil Resmi Değiştir") {
-            openAvatarGallery();
-            return;
-          } else if (act === "Instagram" || act === "NSosyal") {
-            profileSettingsMsg.textContent = `${act} hesabı bağlama özelliği yakında aktif olacak.`;
-          } else {
-            profileSettingsMsg.textContent = `${act} ekranı yakında aktif olacak.`;
-          }
-          profileSettingsMsg.classList.remove("hidden");
-        });
-      });
+  btn.addEventListener("click", async () => {
+    const act = btn.dataset.profAction;
+    if (act === "Profil Resmi Değiştir") {
+      openAvatarGallery();
+      return;
+    } else if (act === "Şifre Değiştir") {
+      if (typeof window.__FIREBASE_CHANGE_PASSWORD !== "function") {
+        profileSettingsMsg.textContent = "Şifre değiştirme modülü hazır değil.";
+        profileSettingsMsg.classList.remove("hidden");
+        return;
+      }
+      const curPass = prompt("Mevcut şifreni gir:");
+      if (!curPass) return;
+      const newPass = prompt("Yeni şifreni gir (en az 6 karakter):");
+      if (!newPass) return;
+      profileSettingsMsg.textContent = "Şifre güncelleniyor...";
+      profileSettingsMsg.classList.remove("hidden");
+      const res = await window.__FIREBASE_CHANGE_PASSWORD(curPass, newPass);
+      profileSettingsMsg.textContent = res.msg;
+      return;
+    } else if (act === "Instagram" || act === "NSosyal") {
+      profileSettingsMsg.textContent = `${act} hesabı bağlama özelliği yakında aktif olacak.`;
+    } else {
+      profileSettingsMsg.textContent = `${act} ekranı yakında aktif olacak.`;
+    }
+    profileSettingsMsg.classList.remove("hidden");
+  });
+});
+
       document.getElementById("btnProfile").addEventListener("click", () => {
         document.getElementById("playerNameInput").value = state.playerName;
         profileMedalsView.classList.add("hidden");
@@ -3783,14 +3864,21 @@
       sendEmailVerification,
       signOut,
       onAuthStateChanged,
-      updateProfile
+        updateProfile,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
+  updatePassword
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+      import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDEw2xZm012Cq_mEt5CMeN04RUesQNIKh4",
@@ -3834,6 +3922,51 @@
         }
       }, 600);
     };
+    window.__FIREBASE_GET_LEADERBOARD = async () => {
+  try {
+    const snap = await getDocs(collection(db, "players"));
+    const list = [];
+    snap.forEach(d => {
+      const data = d.data() || {};
+      const count = Array.isArray(data.discovered) ? data.discovered.length : (typeof data.discoveredCount === "number" ? data.discoveredCount : 0);
+      const moves = typeof data.moves === "number" ? data.moves : 0;
+      const name = data.playerName || data.name || "Oyuncu";
+      const avatarId = data.selectedAvatarId || data.avatarId || null;
+      list.push({
+        uid: d.id,
+        name: name,
+        count: count,
+        moves: moves,
+        avatarId: avatarId,
+        isMe: currentUser ? d.id === currentUser.uid : false
+      });
+    });
+    return list;
+  } catch (e) {
+    console.warn("Sıralama çekme hatası:", e);
+    return null;
+  }
+};
+window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
+  if (!currentUser) {
+    return { ok: false, msg: "Önce giriş yapmalısın." };
+  }
+  if (!newPass || newPass.length < 6) {
+    return { ok: false, msg: "Yeni şifre en az 6 karakter olmalı." };
+  }
+  try {
+    const cred = EmailAuthProvider.credential(currentUser.email, currentPass);
+    await reauthenticateWithCredential(currentUser, cred);
+    await updatePassword(currentUser, newPass);
+    return { ok: true, msg: "Şifren başarıyla güncellendi!" };
+  } catch (e) {
+    if (e.code === "auth/wrong-password" || e.code === "auth/invalid-credential") {
+      return { ok: false, msg: "Mevcut şifren hatalı." };
+    }
+    return { ok: false, msg: "Şifre değiştirilemedi: " + (e.message || e.code) };
+  }
+};
+
 
     window.__FIREBASE_LOGIN = async () => {
       const bridge = window.__GAME_STATE_BRIDGE;
