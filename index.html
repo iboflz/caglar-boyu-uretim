@@ -2392,10 +2392,18 @@
         }),
         applySaveData: (data, fallbackName) => {
           if (data) {
-            if (Array.isArray(data.discovered) && data.discovered.length > 0) {
-              state.discovered = new Set(data.discovered);
-            }
-            if (typeof data.moves === "number") state.moves = data.moves;
+                const disc = data.discovered || data.kesfedildi || data["keşfedildi"];
+    if (Array.isArray(disc) && disc.length > 0) {
+      state.discovered = new Set(disc);
+    }
+    const loadedMoves =
+      typeof data.moves === "number"
+        ? data.moves
+        : typeof data["hareket eder"] === "number"
+          ? data["hareket eder"]
+          : null;
+    if (loadedMoves !== null) state.moves = loadedMoves;
+
             if (data.selectedAvatar) state.selectedAvatar = data.selectedAvatar;
             if (Array.isArray(data.unlockedAvatars) && state.unlockedAvatars) {
               data.unlockedAvatars.forEach(a => state.unlockedAvatars.add(a));
@@ -2403,7 +2411,8 @@
             if (Array.isArray(data.earnedAchievements) && state.earnedAchievements) {
               data.earnedAchievements.forEach(a => state.earnedAchievements.add(a));
             }
-            state.playerName = data.playerName || fallbackName || state.playerName;
+       state.playerName = data.playerName || data.oyuncuAdi || fallbackName || state.playerName;
+         state.playerName = data.playerName || fallbackName || state.playerName;
           } else if (fallbackName) {
             state.playerName = fallbackName;
           }
