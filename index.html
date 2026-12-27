@@ -4360,7 +4360,7 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
     onAuthStateChanged,
     signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
+  import { getFirestore, collection, doc, setDoc, getDocs, query, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";  
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyDEw2xZm012Cq_mEt5CMeN04RUesQNIKh4",
     authDomain: "caglarboyuuretim.firebaseapp.com",
@@ -4499,6 +4499,29 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
       authModal.style.display = "";
     }
   }, true);
+  const db = typeof app !== "undefined" ? getFirestore(app) : null;
+
+  window.__FIREBASE_GET_LEADERBOARD = async () => {
+    if (!db) return [];
+    const q = query(collection(db, "oyuncular"), limit(100));
+    const snap = await getDocs(q);
+    const myUid = auth?.currentUser?.uid;
+
+    return snap.docs.map((d) => {
+      const data = d.data() || {};
+      const count = Array.isArray(data.kesfedildi)
+        ? data.kesfedildi.length
+        : Number(data.count || 0);
+      const moves = Number(data["hareket eder"] ?? data.moves ?? 0);
+
+      return {
+        name: data.oyuncuAdi || data.name || "Oyuncu",
+        count,
+        moves,
+        isMe: d.id === myUid
+      };
+    });
+  };
 
 </script>
 
