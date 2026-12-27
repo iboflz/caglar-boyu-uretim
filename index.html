@@ -4357,7 +4357,8 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
     createUserWithEmailAndPassword,
     sendEmailVerification,
     updateProfile,
-    onAuthStateChanged
+    onAuthStateChanged,
+    signOut
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
   const FIREBASE_CONFIG = {
@@ -4477,6 +4478,25 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
         m.classList.remove("hidden");
         m.style.display = "flex";
       }
+    }
+  }, true);
+  document.addEventListener("click", async (e) => {
+    const outBtn = e.target.closest("#btnLogout");
+    if (!outBtn) return;
+    e.preventDefault();
+    try {
+      if (typeof auth !== "undefined" && auth) await signOut(auth);
+    } catch (_) {}
+
+    const profileModal = document.getElementById("modalProfile");
+    const authModal = document.getElementById("authModal");
+    if (profileModal) {
+      profileModal.classList.add("hidden");
+      profileModal.style.display = "none";
+    }
+    if (authModal) {
+      authModal.classList.remove("hidden");
+      authModal.style.display = "";
     }
   }, true);
 
