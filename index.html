@@ -4408,6 +4408,7 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
     const email = (document.getElementById("loginUser")?.value || "").trim();
     const pass = document.getElementById("loginPass")?.value || "";
     if (!email || !pass) return showErr("E-posta ve şifre gir.");
+alert("FB_LOGIN_CALISTI | cfg:" + (FIREBASE_CONFIG.apiKey?.slice(0, 6) || "YOK"));
 
     try {
       const cred = await signInWithEmailAndPassword(auth, email, pass);
@@ -4418,6 +4419,8 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
       authModal?.classList.add("hidden");
     } catch (err) {
       console.error("LOGIN_ERR:", err?.code, err?.message);
+      alert("FB_HATA: " + (err?.code || err?.message || String(err)));
+
       showErr(trAuthError(err));
     }
   };
