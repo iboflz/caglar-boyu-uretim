@@ -4150,6 +4150,9 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
       const name = document.getElementById("regUser").value.trim();
       const em = document.getElementById("regEmail").value.trim();
       const pw = document.getElementById("regPass").value;
+if (window.__regInFlight) return;
+window.__regInFlight = true;
+try {
 
       if (!name || !em || pw.length < 6) {
         return bridge.showError("Tüm alanları doldur (şifre en az 6 karakter olmalı).");
@@ -4158,12 +4161,17 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
       try {
         const cred = await createUserWithEmailAndPassword(auth, em, pw);
         await updateProfile(cred.user, { displayName: name });
-        await setDoc(doc(db, "players", cred.user.uid), {
-          playerName: name,
-          discovered: ["tas", "su", "toprak", "hava"],
-          moves: 0,
-          updatedAt: Date.now()
-        }, { merge: true });
+        await setDoc(doc(db, "oyuncular", cred.user.uid), {
+  playerName: name,
+  oyuncuAdi: name,
+  email: em.toLowerCase(),
+  discovered: ["tas", "su", "toprak", "hava"],
+  keşfedildi: ["tas", "su", "toprak", "hava"],
+  moves: 0,
+  "hareket eder": 0,
+  updatedAt: Date.now()
+}, { merge: true });
+
         await sendEmailVerification(cred.user);
         pendingVerifyUser = cred.user;
         await signOut(auth);
@@ -4175,6 +4183,10 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
       } catch (err) {
         bridge.showError(trError(err));
       }
+      finally {
+  window.__regInFlight = false;
+}
+
     };
 
     window.__FIREBASE_RESEND = async () => {
@@ -4533,6 +4545,20 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
   };
   const dbInstance = typeof app !== "undefined" ? getFirestore(app) : getFirestore();
   const authInstance = typeof auth !== "undefined" ? auth : getAuth();
+let isAuthSubmitting = false;
+
+async function safeAuthAction(btn, actionFn) {
+  if (isAuthSubmitting) return;
+  isAuthSubmitting = true;
+  if (btn) btn.disabled = true;
+
+  try {
+    await actionFn();
+  } finally {
+    isAuthSubmitting = false;
+    if (btn) btn.disabled = false;
+  }
+}
 
   async function savePlayerProgressToFirestore(overrideState = null) {
     const user = authInstance?.currentUser;
