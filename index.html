@@ -4349,5 +4349,90 @@ window.__FIREBASE_CHANGE_PASSWORD = async (currentPass, newPass) => {
   });
 })();
   </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    sendEmailVerification,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const FIREBASE_CONFIG = {
+    apiKey: "BURAYA_API_KEY",
+    authDomain: "caglarboyuuretim.firebaseapp.com",
+    projectId: "caglarboyuuretim",
+    storageBucket: "caglarboyuuretim.appspot.com",
+    messagingSenderId: "BURAYA_SENDER_ID",
+    appId: "BURAYA_APP_ID"
+  };
+
+  const app = initializeApp(FIREBASE_CONFIG);
+  const auth = getAuth(app);
+  window.__FIREBASE_AUTH = auth;
+
+  const authModal = document.getElementById("authModal");
+  const authError = document.getElementById("authError");
+  const authInfo = document.getElementById("authInfo");
+  const btnResend = document.getElementById("btnResendVerify");
+
+  function showErr(msg) {
+    if (authInfo) authInfo.classList.add("hidden");
+    if (authError) {
+      authError.textContent = msg;
+      authError.classList.remove("hidden");
+    }
+  }
+
+  function showOk(msg) {
+    if (authError) authError.classList.add("hidden");
+    if (authInfo) {
+      authInfo.textContent = msg;
+      authInfo.classList.remove("hidden");
+    }
+  }
+
+  function trAuthError(err) {
+    const code = err?.code || "";
+    if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+      return "E-posta veya şifre hatalı.";
+    }
+    if (code === "auth/email-already-in-use") return "Bu e-posta zaten kayıtlı.";
+    if (code === "auth/weak-password") return "Şifre en az 6 karakter olmalı.";
+    if (code === "auth/too-many-requests") return "Çok fazla deneme yapıldı, biraz bekle.";
+    return `Giriş hatası (${code || err?.message || "bilinmiyor"})`;
+  }
+
+  window.__FIREBASE_LOGIN = async () => {
+    const email = (document.getElementById("loginUser")?.value || "").trim();
+    const pass = document.getElementById("loginPass")?.value || "";
+    if (!email || !pass) return showErr("E-posta ve şifre gir.");
+
+    try {
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      if (!cred.user.emailVerified) {
+        btnResend?.classList.remove("hidden");
+        return showErr("E-posta henüz onaylanmamış. Gelen kutunu/Spam'i kontrol et.");
+      }
+      authModal?.classList.add("hidden");
+    } catch (err) {
+      console.error("LOGIN_ERR:", err?.code, err?.message);
+      showErr(trAuthError(err));
+    }
+  };
+
+  window.__FIREBASE_REGISTER = async () => {
+    const email = (document.getElementById("regEmail")?.value || "").trim();
+    const pass = document.getElementById("regPass")?.value || "";
+    if (!email || !pass) return showErr("E-posta ve şifre gir.");
+
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await sendEmailVerification(cred.user);
+      showOk("Kayıt tamamlandı. Onay maili gönderildi.");
+    } catch (err) {
+      console.error("REG_ERR:",
+
 </body>
 </html>
