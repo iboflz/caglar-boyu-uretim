@@ -102,18 +102,6 @@
       cursor: pointer;
     }
     .pill-btn:hover { background: #3d3d3d; }
-    .weather-badge {
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: rgba(40, 40, 40, 0.9);
-      border: 1px solid #404040;
-      font-size: 11px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .weather-counter { color: #fbbf24; font-weight: 800; font-size: 10px; }
 
     .icon-btn {
       position: relative;
@@ -134,6 +122,14 @@
     .icon-btn.notif { color: #fcd34d; }
     .icon-btn.help { color: #7dd3fc; }
     .icon-btn.profile { border-color: rgba(245, 158, 11, 0.55); }
+    /* Telefon: üst sıradaki butonlar ekrandan taşmasın */
+    @media (max-width: 480px) {
+      header { padding-left: 6px; padding-right: 6px; }
+      .header-row { flex-wrap: wrap; justify-content: center; gap: 4px; }
+      .header-left, .header-right { gap: 3px; }
+      .pill-btn { padding: 5px 7px; }
+      .icon-btn { width: 29px; height: 31px; }
+    }
     .notif-dot {
       position: absolute;
       top: 4px;
@@ -1149,11 +1145,6 @@
             <span>📜</span>
             <span id="progressText">4/668</span>
           </button>
-          <div id="weatherBadge" class="weather-badge" title="5 hamlede bir değişir">
-            <span id="weatherIcon">☀️</span>
-            <span id="weatherText">Güneşli</span>
-            <span id="weatherCounter" class="weather-counter">(5)</span>
-          </div>
         </div>
         <div class="header-right">
           <button id="btnNotif" class="icon-btn notif" title="Bildirimler">
@@ -1381,7 +1372,7 @@
         <p><strong style="color:#fcd34d;">3. Çoklu Üretim (3–6 Malzeme):</strong> 3 veya daha fazla malzemeli tarifler için üst şeritteki <em>Çoklu Üretim</em> panelini aç. Gerekli öğeleri slotlara sürükleyip <em>Üret</em> butonuna bas.</p>
         <p><strong style="color:#fcd34d;">4. Parçala (🔨):</strong> Tezgahın sol altındaki <em>Parçala</em> alanının üzerine herhangi bir elementi sürükleyip bırakırsan, o elementin üretildiği alt parçalarına ayrılmasını sağlayabilirsin.</p>
         <p><strong style="color:#fcd34d;">5. Temizle &amp; Çöp (🗑️):</strong> Sağ alt köşedeki <em>Temizle</em> butonu tezgahı tek dokunuşla boşaltır. Bir öğeyi sürüklerken aynı yerde <em>Çöp</em> belirir; sadece o öğeyi silmek için üzerine bırakabilirsin.</p>
-        <p><strong style="color:#fcd34d;">6. Hava Durumu, Koleksiyon &amp; Çağlar:</strong> Üst bardaki hava durumu her <strong>5 hamlede bir</strong> değişir. Sol üstteki <em>📜 (4/668)</em> butonundan koleksiyonunu açıp keşfettiğin öğelerin açıklamalarına ve tariflerine bakabilirsin. <em>Çağlar</em> menüsünden kilidi açılan çağlar arasında geçiş yapabilirsin.</p>
+        <p><strong style="color:#fcd34d;">6. Koleksiyon &amp; Çağlar:</strong> Sol üstteki <em>📜 (4/668)</em> butonundan koleksiyonunu açıp keşfettiğin öğelerin açıklamalarına ve tariflerine bakabilirsin. <em>Çağlar</em> menüsünden kilidi açılan çağlar arasında geçiş yapabilirsin.</p>
         <p><strong style="color:#fcd34d;">7. Profil, Başarımlar &amp; Sıralama:</strong> <em>Profil (👤)</em> bölümünden madalyalarını, başarımlarını ve açtığın özel profil resimlerini görebilirsin. <em>Sıralama (🏆)</em> ile diğer oyuncularla yarışabilir, <em>Ayarlar (⚙️)</em> kısmından ses, titreşim ve müziği yönetebilirsin.</p>
       </div>
     </div>
@@ -2261,12 +2252,6 @@
         ...ERAS
       ];
 
-      const WEATHERS = [
-        { name: "Güneşli", icon: "☀️" },
-        { name: "Rüzgarlı", icon: "💨" },
-        { name: "Yağmurlu", icon: "🌧️" }
-      ];
-
       const MEDALS_BY_ERA = {
         tas_devri: [
           { icon: "🔥", title: "İlk Kıvılcım", desc: "Ateş elementini keşfet.", req: s => s.discovered.has("ates") },
@@ -2308,8 +2293,6 @@
         invEra: "tas_devri",
         playerName: "ruya",
         moves: 0,
-        weatherIndex: 0,
-        weatherMovesLeft: 5,
         soundOn: true,
         vibrationOn: true,
         musicOn: false,
@@ -2473,13 +2456,6 @@
       function advanceMove() {
         state.moves++;
         if (window.__FIREBASE_SAVE) window.__FIREBASE_SAVE();
-        state.weatherMovesLeft--;
-        if (state.weatherMovesLeft <= 0) {
-          state.weatherMovesLeft = 5;
-          state.weatherIndex = (state.weatherIndex + 1) % WEATHERS.length;
-          const w = WEATHERS[state.weatherIndex];
-          // (bildirim şimdilik sadece başarımlar için)
-        }
         state.workspaceItems = state.workspaceItems.filter(wi => {
           if (wi.key === "kivilcim") {
             wi.life = (wi.life ?? 3) - 1;
@@ -2504,11 +2480,6 @@
         document.getElementById("progressModalTitle").textContent = `${eraObj ? eraObj.name : "Tüm Çağlar"} (${eraFound}/${eraItems.length}) • Toplam ${found}/${total}`;
         document.getElementById("statDiscovered").textContent = `${found}/${total}`;
         document.getElementById("statMoves").textContent = state.moves;
-
-        const w = WEATHERS[state.weatherIndex];
-        document.getElementById("weatherIcon").textContent = w.icon;
-        document.getElementById("weatherText").textContent = w.name;
-        document.getElementById("weatherCounter").textContent = `(${state.weatherMovesLeft})`;
       }
 
       function renderEras() {
