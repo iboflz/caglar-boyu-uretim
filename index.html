@@ -1744,7 +1744,7 @@
         { id: 57, era: "maden_cagi", eraName: "Maden Çağı", key: "demir_saban_ucu", name: "Demir Saban Ucu", tier: "3'lü", recipe: "Dövme Demir + Demir Çekiç + Demir Örs", desc: "Sert ve ağır toprakların bile derinlemesine sürülmesini sağlayan tarım devrimi parçası.", svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="36" height="28" rx="8" fill="#475569" stroke="#0F172A" stroke-width="3"/><circle cx="32" cy="32" r="8" fill="#94A3B8"/></svg>` },
         { id: 58, era: "maden_cagi", eraName: "Maden Çağı", key: "demir_testere", name: "Demir Testere", tier: "3'lü", recipe: "Dövme Demir + Taş Kalem + İşlenmiş Sap", desc: "Dişli çelik ağzıyla kalas ve ahşabı düzgünce kesmeye yarayan marangoz aleti.", svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="36" height="28" rx="8" fill="#64748B" stroke="#0F172A" stroke-width="3"/><circle cx="32" cy="32" r="8" fill="#E2E8F0"/></svg>` },
         { id: 59, era: "maden_cagi", eraName: "Maden Çağı", key: "demir_keski", name: "Demir Keski", tier: "3'lü", recipe: "Dövme Demir + Demir Çekiç + Sürtme Taş", desc: "Mermer, kireçtaşı ve ahşabı hassas şekilde oymaya yarayan keskin ağızlı alet.", svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 50L26 38L30 42L18 54L14 50Z" fill="#78350F" stroke="#0F172A" stroke-width="2.5"/><path d="M26 38L48 10L52 24L30 42L26 38Z" fill="#475569" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"/><path d="M48 10L30 36" stroke="#CBD5E1" stroke-width="2.5"/></svg>` },
-        { id: 60, era: "maden_cagi", eraName: "Maden Çağı", key: "masa", name: "Maşa", tier: "3'lü", recipe: "Dövme Demir + Demir Çivi + Demir Çekiç", desc: "Demircinin akkor halindeki metali güvenle tutup örs üzerinde çevirmesini sağlayan kıskaç.", svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="36" height="28" rx="8" fill="#334155" stroke="#0F172A" stroke-width="3"/><circle cx="32" cy="32" r="8" fill="#94A3B8"/></svg>` },
+        { id: 60, era: "maden_cagi", eraName: "Maden Çağı", key: "masa_demirci", name: "Maşa", tier: "3'lü", recipe: "Dövme Demir + Demir Çivi + Demir Çekiç", desc: "Demircinin akkor halindeki metali güvenle tutup örs üzerinde çevirmesini sağlayan kıskaç.", svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="36" height="28" rx="8" fill="#334155" stroke="#0F172A" stroke-width="3"/><circle cx="32" cy="32" r="8" fill="#94A3B8"/></svg>` },
         { id: 61, era: "maden_cagi", eraName: "Maden Çağı", key: "tekerlek", name: "Tekerlek", tier: "3'lü", recipe: "Kalas + Bakır Çivi + Kütük", desc: "İnsanlık tarihinin en büyük ulaşım icadı; yük taşımacılığı ve çömlekçilikte çığır açtı.", svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="20" fill="none" stroke="#92400E" stroke-width="6"/><circle cx="32" cy="32" r="5" fill="#D97706"/><path d="M32 12V52M12 32H52M18 18L46 46M46 18L18 46" stroke="#D97706" stroke-width="3"/></svg>` },
         { id: 62, era: "maden_cagi", eraName: "Maden Çağı", key: "parmakli_tekerlek", name: "Parmaklı Tekerlek", tier: "3'lü", recipe: "Kalas + Demir Çivi + Tunç Balta", desc: "İçi boşaltılarak hafifletilmiş, savaş arabalarına yüksek hız kazandıran gelişmiş tekerlek.", svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="20" fill="none" stroke="#B45309" stroke-width="6"/><circle cx="32" cy="32" r="5" fill="#FDE047"/><path d="M32 12V52M12 32H52M18 18L46 46M46 18L18 46" stroke="#FDE047" stroke-width="3"/></svg>` },
         { id: 63, era: "maden_cagi", eraName: "Maden Çağı", key: "saban", name: "Saban", tier: "3'lü", recipe: "İşlenmiş Sap + Kalas + Tunç Orak", desc: "Hayvan gücüyle çekilerek toprağı sürmeyi sağlayan ve tarımsal verimi katlayan araç.", svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="18" width="36" height="28" rx="8" fill="#92400E" stroke="#0F172A" stroke-width="3"/><circle cx="32" cy="32" r="8" fill="#CA8A04"/></svg>` },
@@ -2372,6 +2372,9 @@
           selectedAvatarId: selectedAvatarId || null,
           unlockedAvatars: Array.from(unlockedAvatars),
           earnedAchievements: Array.from(unlockedAchievements),
+          avatarTabs: Array.from(visitedAvatarTabs),
+          hintPoints: window.__HINT_STATE?.get().points ?? null,
+          hintClaimed: window.__HINT_STATE?.get().claimed ?? [],
           updatedAt: Date.now()
         }),
         applySaveData: (data, fallbackName) => {
@@ -2384,6 +2387,8 @@
             if (Array.isArray(data.unlockedAvatars)) data.unlockedAvatars.forEach(x => unlockedAvatars.add(x));
             if (Array.isArray(data.earnedAchievements)) data.earnedAchievements.forEach(x => unlockedAchievements.add(x));
             if (data.selectedAvatarId) selectedAvatarId = data.selectedAvatarId;
+            if (Array.isArray(data.avatarTabs)) data.avatarTabs.forEach(x => visitedAvatarTabs.add(x));
+            window.__HINT_STATE?.load(data.hintPoints, data.hintClaimed);
        state.playerName = data.playerName || data.oyuncuAdi || fallbackName || state.playerName;
          state.playerName = data.playerName || fallbackName || state.playerName;
           } else if (fallbackName) {
@@ -2395,6 +2400,7 @@
           renderInventory();
           if (typeof renderAvatarUI === "function") renderAvatarUI();
           if (typeof renderProfileMedalEras === "function") renderProfileMedalEras();
+          checkAchievements(true);
         },
         openAuth: () => authModal.classList.remove("hidden"),
         closeAuth: () => authModal.classList.add("hidden"),
@@ -2469,6 +2475,7 @@
         });
         updateStats();
         renderWorkspace();
+        checkAchievements();
       }
 
       function updateStats() {
@@ -3425,9 +3432,9 @@
       { id: "ef_03", num: 3, tier: "efsanevi", tierName: "Efsanevi", name: "Yeşil Gelecek", requirement: "Güneş Paneli, Rüzgar Türbini, Güneş Tarlası ve Rüzgar Çiftliği üret", medalDesc: "Yaprak desenli güneş ve rüzgâr pervanesi", avatarId: "avatar_ef_03", avatarFile: "avatar_ef_03.png", avatarDesc: "Güneş ışığı ve rüzgâr türbinleri içinde doğa koruyucusu", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><path d="M18 46C18 26 32 14 46 18C50 32 38 46 18 46Z" fill="#10b981"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_03" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_03)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#047857" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#e8b88a"/><circle cx="32" cy="27" r="10.5" fill="#e8b88a" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#14532d"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><path d="M22 18C26 12 38 12 42 18" stroke="#4ade80" stroke-width="3" fill="none"/></svg>` },
       { id: "ef_04", num: 4, tier: "efsanevi", tierName: "Efsanevi", name: "Atomun Gücü", requirement: "Nükleer Reaktör inşa et", medalDesc: "Parlayan yeşil/mavi atom yörüngesi", avatarId: "avatar_ef_04", avatarFile: "avatar_ef_04.png", avatarDesc: "Parlayan mavi atom yörüngeleriyle çevrili çekirdek fizikçisi", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><circle cx="32" cy="32" r="4" fill="#22d3ee"/><ellipse cx="32" cy="32" rx="18" ry="7" stroke="#22d3ee" stroke-width="2" fill="none"/><ellipse cx="32" cy="32" rx="18" ry="7" transform="rotate(60 32 32)" stroke="#22d3ee" stroke-width="2" fill="none"/><ellipse cx="32" cy="32" rx="18" ry="7" transform="rotate(-60 32 32)" stroke="#22d3ee" stroke-width="2" fill="none"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_04" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_04)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#f1c27d"/><circle cx="32" cy="27" r="10.5" fill="#f1c27d" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#38bdf8"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="32" cy="27" rx="18" ry="6" stroke="#22d3ee" stroke-width="1.3" fill="none"/><ellipse cx="32" cy="27" rx="18" ry="6" transform="rotate(60 32 27)" stroke="#a855f7" stroke-width="1.3" fill="none"/></svg>` },
       { id: "ef_05", num: 5, tier: "efsanevi", tierName: "Efsanevi", name: "Geleceğin Atölyesi", requirement: "Drone, Robot Kol, Üç Boyutlu Yazıcı ve Otomatik Fabrika üret", medalDesc: "Lazer ışıklı mekanik robot kol", avatarId: "avatar_ef_05", avatarFile: "avatar_ef_05.png", avatarDesc: "Lazer ışıklı robot kollarıyla birlikte çalışan baş robotik uzmanı", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><rect x="20" y="20" width="24" height="22" rx="4" stroke="#f43f5e" stroke-width="3" fill="none"/><circle cx="27" cy="30" r="2.5" fill="#f43f5e"/><circle cx="37" cy="30" r="2.5" fill="#f43f5e"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_05" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#4c0519"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_05)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#334155" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#f1c27d"/><circle cx="32" cy="27" r="10.5" fill="#f1c27d" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#1e293b"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><rect x="22" y="23" width="20" height="6" rx="2" fill="#f43f5e" stroke="#fecdd3" stroke-width="1.2"/></svg>` },
-      { id: "ef_06", num: 6, tier: "efsanevi", tierName: "Efsanevi", name: "Evrenin Efendisi", requirement: "657 öğenin tamamını keşfet", medalDesc: "Yıldızlar ve uzay istasyonu halesi", avatarId: "avatar_ef_06", avatarFile: "avatar_ef_06.png", avatarDesc: "Uzay istasyonu ve galaksi fonunda taçlı efsanevi zaman yolcusu", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><circle cx="32" cy="32" r="14" stroke="#facc15" stroke-width="2" stroke-dasharray="4 3" fill="none"/><polygon points="32,18 35,28 45,32 35,36 32,46 29,36 19,32 29,28" fill="#facc15"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_06" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#3b0764"/><stop offset="100%" stop-color="#020617"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_06)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#4c1d95" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#f8fafc"/><circle cx="32" cy="27" r="10.5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#e2e8f0"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><path d="M20 19L23 9L32 15L41 9L44 19H20Z" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/><circle cx="32" cy="27" r="18" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/></svg>` },
+      { id: "ef_06", num: 6, tier: "efsanevi", tierName: "Efsanevi", name: "Evrenin Efendisi", requirement: "668 öğenin tamamını keşfet", medalDesc: "Yıldızlar ve uzay istasyonu halesi", avatarId: "avatar_ef_06", avatarFile: "avatar_ef_06.png", avatarDesc: "Uzay istasyonu ve galaksi fonunda taçlı efsanevi zaman yolcusu", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><circle cx="32" cy="32" r="14" stroke="#facc15" stroke-width="2" stroke-dasharray="4 3" fill="none"/><polygon points="32,18 35,28 45,32 35,36 32,46 29,36 19,32 29,28" fill="#facc15"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_06" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#3b0764"/><stop offset="100%" stop-color="#020617"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_06)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#4c1d95" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#f8fafc"/><circle cx="32" cy="27" r="10.5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#e2e8f0"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><path d="M20 19L23 9L32 15L41 9L44 19H20Z" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/><circle cx="32" cy="27" r="18" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/></svg>` },
       { id: "ef_07", num: 7, tier: "efsanevi", tierName: "Efsanevi", name: "Geleceğin Kurucusu", requirement: "Yakın Çağ'daki 116 öğenin tamamını üret", medalDesc: "Akıllı şehir ışıkları ve astronot kaskı", avatarId: "avatar_ef_07", avatarFile: "avatar_ef_07.png", avatarDesc: "Akıllı şehir hologramları içinde vizörlü astronot lider", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><rect x="16" y="28" width="10" height="20" fill="#38bdf8"/><rect x="28" y="16" width="10" height="32" fill="#38bdf8"/><rect x="40" y="24" width="10" height="24" fill="#38bdf8"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_07" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#020617"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_07)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#e2e8f0"/><circle cx="32" cy="27" r="10.5" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#334155"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><rect x="23" y="22" width="18" height="9" rx="4" fill="#38bdf8" opacity="0.85"/><circle cx="32" cy="27" r="13.5" fill="none" stroke="#f8fafc" stroke-width="2.5"/></svg>` },
-      { id: "ef_08", num: 8, tier: "efsanevi", tierName: "Efsanevi", name: "Taşın Efendisi", requirement: "Taş Devri'ndeki 127 öğenin tamamını keşfet", medalDesc: "Işıltılı obsidiyen mızrak ve mağara izi", avatarId: "avatar_ef_08", avatarFile: "avatar_ef_08.png", avatarDesc: "Mağara resimleri önünde parlayan obsidiyen mızraklı klan lideri", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><path d="M18 46L44 20" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/><polygon points="48,16 36,18 44,26" fill="#fb923c"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_08" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_08)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#78350f" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#c68642"/><circle cx="32" cy="27" r="10.5" fill="#c68642" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#291d16"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><path d="M46 54L54 18" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/><polygon points="55,14 49,20 56,22" fill="#e2e8f0"/></svg>` },
+      { id: "ef_08", num: 8, tier: "efsanevi", tierName: "Efsanevi", name: "Taşın Efendisi", requirement: "Taş Devri'ndeki 138 öğenin tamamını keşfet", medalDesc: "Işıltılı obsidiyen mızrak ve mağara izi", avatarId: "avatar_ef_08", avatarFile: "avatar_ef_08.png", avatarDesc: "Mağara resimleri önünde parlayan obsidiyen mızraklı klan lideri", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><path d="M18 46L44 20" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/><polygon points="48,16 36,18 44,26" fill="#fb923c"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_08" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_08)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#78350f" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#c68642"/><circle cx="32" cy="27" r="10.5" fill="#c68642" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#291d16"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><path d="M46 54L54 18" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/><polygon points="55,14 49,20 56,22" fill="#e2e8f0"/></svg>` },
       { id: "ef_09", num: 9, tier: "efsanevi", tierName: "Efsanevi", name: "Madenin Ruhu", requirement: "Maden Çağı'ndaki 83 öğenin tamamını keşfet", medalDesc: "Kor alevli yüksek fırın ve tunç örs", avatarId: "avatar_ef_09", avatarFile: "avatar_ef_09.png", avatarDesc: "Alevli yüksek fırın önünde altın parıltılı efsanevi baş demirci", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><path d="M16 28H48C48 34 42 36 38 36V44H26V36C20 36 16 32 16 28Z" fill="#f59e0b"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_09" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#78350f"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_09)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#451a03" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#d9a066"/><circle cx="32" cy="27" r="10.5" fill="#d9a066" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#1c1917"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><path d="M22 30C24 39 40 39 42 30" fill="#1c1917"/><path d="M22 18L32 10L42 18H22Z" fill="#facc15" stroke="#78350f" stroke-width="1.2"/></svg>` },
       { id: "ef_10", num: 10, tier: "efsanevi", tierName: "Efsanevi", name: "Antik Bilge", requirement: "İlk Çağ'daki 135 öğenin tamamını keşfet", medalDesc: "Defne çelengi içinde mermer sütun", avatarId: "avatar_ef_10", avatarFile: "avatar_ef_10.png", avatarDesc: "Defne taçlı, mermer tapınak ışığında duran yüce filozof", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><rect x="22" y="16" width="20" height="5" fill="#fde047"/><rect x="26" y="21" width="12" height="22" fill="#fde047"/><rect x="20" y="43" width="24" height="5" fill="#fde047"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_10" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#3b0764"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_10)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#f1c27d"/><circle cx="32" cy="27" r="10.5" fill="#f1c27d" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#e2e8f0"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><path d="M23 31C25 39 39 39 41 31" fill="#e2e8f0"/><path d="M21 20C25 13 39 13 43 20" stroke="#fde047" stroke-width="3" fill="none"/></svg>` },
       { id: "ef_11", num: 11, tier: "efsanevi", tierName: "Efsanevi", name: "Altın Çağ Hükümdarı", requirement: "Orta Çağ'daki 105 öğenin tamamını keşfet", medalDesc: "Vitray ışıklı şövalye miğferi ve taç", avatarId: "avatar_ef_11", avatarFile: "avatar_ef_11.png", avatarDesc: "İznik çinisi ve vitray fonlu, zırhlı ve taçlı hükümdar", medalSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="27" stroke="#38bdf8" stroke-width="1.2" opacity="0.8"/><path d="M12 12L14 16L18 18L14 20L12 24L10 20L6 18L10 16Z" fill="#fde047"/><path d="M52 10L53.5 13L56.5 14.5L53.5 16L52 19L50.5 16L47.5 14.5L50.5 13Z" fill="#38bdf8"/><path d="M16 42L14 22L24 30L32 16L40 30L50 22L48 42H16Z" fill="#38bdf8"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg_ef_11" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#0f172a"/></radialGradient></defs><rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg_ef_11)" stroke="#a855f7" stroke-width="3.5"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.7"/><circle cx="11" cy="11" r="2" fill="#fde047"/><circle cx="53" cy="11" r="2" fill="#38bdf8"/><path d="M12 58C14 44 22 40 32 40C42 40 50 44 52 58H12Z" fill="#475569" stroke="#0f172a" stroke-width="1.5"/><rect x="28" y="35" width="8" height="8" rx="2" fill="#e8b88a"/><circle cx="32" cy="27" r="10.5" fill="#e8b88a" stroke="#0f172a" stroke-width="1.2"/><path d="M21.5 26C21.5 18 26 15 32 15C38 15 42.5 18 42.5 26C41 21 37 19 32 19C27 19 23 21 21.5 26Z" fill="#1e293b"/><circle cx="28.5" cy="27" r="1.4" fill="#0f172a"/><circle cx="35.5" cy="27" r="1.4" fill="#0f172a"/><path d="M29 31.5C30.5 33 33.5 33 35 31.5" stroke="#7c2d12" stroke-width="1.3" stroke-linecap="round"/><path d="M20 22C20 14 44 14 44 22H20Z" fill="#94a3b8" stroke="#facc15" stroke-width="1.5"/><path d="M24 14L32 7L40 14" fill="#facc15"/></svg>` },
@@ -3536,9 +3543,9 @@
       { id: "ef_22", num: 22, tier: "efsanevi", tierName: "Efsanevi", name: "Sonsuz Zincir", requirement: "600 hamle tamamla", medalDesc: "Sonsuzluk halkası", avatarId: "avatar_ef_22", avatarFile: "avatar_ef_22.png", avatarDesc: "Kozmik kaşif", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><path d="M18 32C18 25 26 25 32 32C38 39 46 39 46 32C46 25 38 25 32 32C26 39 18 39 18 32Z" stroke="#e879f9" stroke-width="3" fill="none"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#4a044e" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#581c87"/></svg>` },
       { id: "ef_23", num: 23, tier: "efsanevi", tierName: "Efsanevi", name: "Galaksi Çekirdeği", requirement: "650 benzersiz öğe keşfet", medalDesc: "Çekirdek yıldız", avatarId: "avatar_ef_23", avatarFile: "avatar_ef_23.png", avatarDesc: "Yıldız komutanı", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="12" fill="#38bdf8"/><circle cx="32" cy="32" r="18" stroke="#e879f9" stroke-width="2" stroke-dasharray="4 3" fill="none"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#1e1b4b" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#312e81"/></svg>` },
       { id: "ef_24", num: 24, tier: "efsanevi", tierName: "Efsanevi", name: "Kuantum Sıçrama", requirement: "1150 hamle tamamla", medalDesc: "Işın halkası", avatarId: "avatar_ef_24", avatarFile: "avatar_ef_24.png", avatarDesc: "Kuantum fizikçisi", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><ellipse cx="32" cy="32" rx="18" ry="7" stroke="#22d3ee" stroke-width="2.5" fill="none"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#164e63" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#0891b2"/></svg>` },
-      { id: "ef_25", num: 25, tier: "efsanevi", tierName: "Efsanevi", name: "Yıldız Kapısı", requirement: "657 öğenin tamamını yeni tariflerle pekiştir", medalDesc: "Geçit halkası", avatarId: "avatar_ef_25", avatarFile: "avatar_ef_25.png", avatarDesc: "Kapı muhafızı", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="16" stroke="#fde047" stroke-width="3" fill="none"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#3b0764" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#6b21a8"/></svg>` },
+      { id: "ef_25", num: 25, tier: "efsanevi", tierName: "Efsanevi", name: "Yıldız Kapısı", requirement: "668 öğenin tamamını yeni tariflerle pekiştir", medalDesc: "Geçit halkası", avatarId: "avatar_ef_25", avatarFile: "avatar_ef_25.png", avatarDesc: "Kapı muhafızı", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="16" stroke="#fde047" stroke-width="3" fill="none"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#3b0764" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#6b21a8"/></svg>` },
       { id: "ef_26", num: 26, tier: "efsanevi", tierName: "Efsanevi", name: "Hiper Hız", requirement: "1200 hamle tamamla", medalDesc: "Neon ok", avatarId: "avatar_ef_26", avatarFile: "avatar_ef_26.png", avatarDesc: "Hız pilotu", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><polygon points="32,14 46,44 32,36 18,44" fill="#38bdf8"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#0c4a6e" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#0284c7"/></svg>` },
-      { id: "ef_27", num: 27, tier: "efsanevi", tierName: "Efsanevi", name: "Nebula Mimarı", requirement: "Tüm çağlarda en az 100 öğe bul", medalDesc: "Bulutsu halkası", avatarId: "avatar_ef_27", avatarFile: "avatar_ef_27.png", avatarDesc: "Kozmik mimar", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="26" cy="30" r="10" fill="#a855f7" opacity="0.7"/><circle cx="38" cy="34" r="10" fill="#38bdf8" opacity="0.7"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#4a044e" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#9333ea"/></svg>` },
+      { id: "ef_27", num: 27, tier: "efsanevi", tierName: "Efsanevi", name: "Nebula Mimarı", requirement: "Tüm çağlarda en az 50 öğe bul", medalDesc: "Bulutsu halkası", avatarId: "avatar_ef_27", avatarFile: "avatar_ef_27.png", avatarDesc: "Kozmik mimar", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="26" cy="30" r="10" fill="#a855f7" opacity="0.7"/><circle cx="38" cy="34" r="10" fill="#38bdf8" opacity="0.7"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#4a044e" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#9333ea"/></svg>` },
       { id: "ef_28", num: 28, tier: "efsanevi", tierName: "Efsanevi", name: "Zaman Kırılımı", requirement: "1250 hamle tamamla", medalDesc: "Çatlak saat", avatarId: "avatar_ef_28", avatarFile: "avatar_ef_28.png", avatarDesc: "Zaman gezgini", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><path d="M32 16V48M22 26L42 38" stroke="#fde047" stroke-width="3"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#1e1b4b" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#4f46e5"/></svg>` },
       { id: "ef_29", num: 29, tier: "efsanevi", tierName: "Efsanevi", name: "Süpernova", requirement: "Efsanevi kademede 25 başarım aç", medalDesc: "Patlayan yıldız", avatarId: "avatar_ef_29", avatarFile: "avatar_ef_29.png", avatarDesc: "Yıldız bilgesi", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><path d="M32 12L36 26L50 32L36 38L32 52L28 38L14 32L28 26Z" fill="#fde047"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#3b0764" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#7e22ce"/></svg>` },
       { id: "ef_30", num: 30, tier: "efsanevi", tierName: "Efsanevi", name: "Sonsuz Döngü", requirement: "1300 hamle tamamla", medalDesc: "Mor döngü", avatarId: "avatar_ef_30", avatarFile: "avatar_ef_30.png", avatarDesc: "Döngü ustası", medalSvg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#1e1033" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="32" r="14" stroke="#e879f9" stroke-width="4" fill="none"/></svg>`, avatarSvg: `<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="14" fill="#4a044e" stroke="#a855f7" stroke-width="3.5"/><circle cx="32" cy="28" r="11" fill="#f8fafc"/><path d="M14 58C18 45 46 45 50 58Z" fill="#a21caf"/></svg>` },
@@ -3714,6 +3721,18 @@
       };
 
       const discoveryTimestamps = [];
+      const AV_TABS_KEY = "caglar_boyu_avatar_tabs_v1";
+      const visitedAvatarTabs = loadJsonSet(AV_TABS_KEY);
+      const ERA_IDS = ["tas_devri", "maden_cagi", "ilk_cag", "orta_cag", "yeni_cag", "yakin_cag"];
+
+      function eraTotal(eraId) { return ALL_DATA.filter(it => it.era === eraId).length; }
+      function eraDone(eraId) { return countEraDiscovered(eraId) >= eraTotal(eraId); }
+      function tierUnlocked(tier) {
+        return ACHIEVEMENTS.filter(x => x.tier === tier && unlockedAchievements.has(x.id)).length;
+      }
+      function discoveredItems() { return ALL_DATA.filter(it => state.discovered.has(it.key)); }
+      function recipeParts(it) { return String(it.recipe || "").split("+").map(x => x.trim()); }
+
       function isAchievementMet(a) {
         if (ACH_EXPLICIT_ITEMS[a.id]) {
           return ACH_EXPLICIT_ITEMS[a.id].every(name => hasDiscoveredName(name));
@@ -3721,29 +3740,45 @@
         const total = state.discovered.size;
         switch (a.id) {
           case "gm_13":
-            return ALL_DATA.some(it => it.tier === "5'li" && state.discovered.has(it.key));
+            return discoveredItems().some(it => it.tier === "5'li");
           case "gm_14": {
             const now = Date.now();
-            const recent = discoveryTimestamps.filter(t => now - t <= 10 * 60 * 1000);
-            return recent.length >= 15;
+            return discoveryTimestamps.filter(t => now - t <= 10 * 60 * 1000).length >= 15;
           }
           case "gm_15": return total >= 125;
-          case "al_12":
-            return ALL_DATA.some(it => it.tier === "6'lı" && state.discovered.has(it.key));
-          case "al_13":
-            return countEraDiscovered("ilk_cag") >= 1 && countEraDiscovered("yakin_cag") >= 1;
+          case "gm_24": return discoveredItems().filter(it => recipeParts(it).length > 1).length >= 10;
+          case "gm_27": return discoveredItems().filter(it => recipeParts(it).includes("Su")).length >= 5;
+          case "al_12": return discoveredItems().some(it => it.tier === "6'lı");
+          case "al_13": {
+            const ilk = new Set(ALL_DATA.filter(it => it.era === "ilk_cag").map(it => it.name));
+            return discoveredItems().some(it => it.era === "yakin_cag" && recipeParts(it).some(n => ilk.has(n)));
+          }
           case "al_14": return total >= 400;
           case "al_15": return total >= 550;
-          case "ef_06": return total >= 657;
-          case "ef_07": return countEraDiscovered("yakin_cag") >= 116;
-          case "ef_08": return countEraDiscovered("tas_devri") >= 127;
-          case "ef_09": return countEraDiscovered("maden_cagi") >= 83;
-          case "ef_10": return countEraDiscovered("ilk_cag") >= 135;
-          case "ef_11": return countEraDiscovered("orta_cag") >= 105;
-          case "ef_12": return countEraDiscovered("yeni_cag") >= 91;
+          case "ef_06":
+          case "ef_25": return total >= ALL_DATA.length;
+          case "ef_07": return eraDone("yakin_cag");
+          case "ef_08": return eraDone("tas_devri");
+          case "ef_09": return eraDone("maden_cagi");
+          case "ef_10": return eraDone("ilk_cag");
+          case "ef_11": return eraDone("orta_cag");
+          case "ef_12": return eraDone("yeni_cag");
           case "ef_15": return total >= 100 || state.moves >= 100;
-          default: return false;
+          case "ef_27": return ERA_IDS.every(e => countEraDiscovered(e) >= 50);
+          case "ef_39": return ["gumus", "altin", "efsanevi", "unlocked"].every(t => visitedAvatarTabs.has(t));
+          case "ef_61": return ["ef_07", "ef_08", "ef_09", "ef_10", "ef_11", "ef_12"].every(id => unlockedAchievements.has(id));
+          case "ef_68": return unlockedAchievements.size >= ACHIEVEMENTS.length - 1;
         }
+        const req = a.requirement;
+        let m = req.match(/^(\d+) (?:farklı|benzersiz) öğe keşfet$/);
+        if (m) return total >= Number(m[1]);
+        m = req.match(/^(\d+) hamle tamamla$/);
+        if (m) return state.moves >= Number(m[1]);
+        m = req.match(/^(Gümüş|Altın|Efsanevi) kademede (\d+) başarım/);
+        if (m) return tierUnlocked({ "Gümüş": "gumus", "Altın": "altin", "Efsanevi": "efsanevi" }[m[1]]) >= Number(m[2]);
+        m = req.match(/^Tüm başarımların %(\d+)'/);
+        if (m) return unlockedAchievements.size >= Math.ceil(ACHIEVEMENTS.length * Number(m[1]) / 100);
+        return false;
       }
 
       const unlockQueue = [];
@@ -3774,23 +3809,41 @@
         };
       }
 
-      function checkAchievements() {
-        let changed = false;
-        ACHIEVEMENTS.forEach(a => {
-          if (!unlockedAchievements.has(a.id) && isAchievementMet(a)) {
-            unlockedAchievements.add(a.id);
-            unlockedAvatars.add(a.avatarId);
-            changed = true;
-            addNotif(`🏅 Başarım açıldı: ${a.name} (+Yeni Profil Resmi)`);
-            unlockQueue.push(a);
-          }
-        });
-        if (changed) {
-          saveJsonSet(ACH_STORAGE_KEY, unlockedAchievements);
-          saveJsonSet(AV_STORAGE_KEY, unlockedAvatars);
-          playTone(780, "triangle", 0.25);
-          showNextUnlock();
+      function checkAchievements(silent) {
+        const fresh = [];
+        let again = true;
+        while (again) {
+          again = false;
+          ACHIEVEMENTS.forEach(a => {
+            if (!unlockedAchievements.has(a.id) && isAchievementMet(a)) {
+              unlockedAchievements.add(a.id);
+              unlockedAvatars.add(a.avatarId);
+              fresh.push(a);
+              again = true;
+            }
+          });
         }
+        // Puan her başarım için yalnızca bir kez verilir
+        if (window.awardAchievementHintPoints) {
+          ACHIEVEMENTS.forEach(a => {
+            if (unlockedAchievements.has(a.id)) window.awardAchievementHintPoints(a);
+          });
+        }
+        updateAchCounter();
+        if (!fresh.length) return;
+        saveJsonSet(ACH_STORAGE_KEY, unlockedAchievements);
+        saveJsonSet(AV_STORAGE_KEY, unlockedAvatars);
+        if (window.__FIREBASE_SAVE) window.__FIREBASE_SAVE();
+        if (silent) {
+          addNotif(`🏅 ${fresh.length} başarım açıldı`);
+          return;
+        }
+        fresh.forEach(a => {
+          addNotif(`🏅 Başarım açıldı: ${a.name} (+Yeni Profil Resmi)`);
+          unlockQueue.push(a);
+        });
+        playTone(780, "triangle", 0.25);
+        showNextUnlock();
       }
 
       // === PROFİL MADALYALAR & BAŞARIMLAR SEKMELERİ ===
@@ -3896,6 +3949,9 @@
           document.querySelectorAll("[data-av-tab]").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           currentAvatarTab = btn.dataset.avTab;
+          visitedAvatarTabs.add(currentAvatarTab);
+          saveJsonSet(AV_TABS_KEY, visitedAvatarTabs);
+          checkAchievements();
           renderAvatarGallery();
         });
       });
@@ -4062,6 +4118,9 @@
           selectedAvatarId: d.selectedAvatarId,
           unlockedAvatars: d.unlockedAvatars,
           earnedAchievements: d.earnedAchievements,
+          avatarTabs: d.avatarTabs,
+          hintPoints: d.hintPoints,
+          hintClaimed: d.hintClaimed,
           moves: d.moves,
           "hareket eder": d.moves,
           updatedAt: Date.now()
@@ -4086,7 +4145,8 @@
         await setDoc(doc(db, "oyuncular", currentUser.uid), {
           discovered: base, kesfedildi: base, "keşfedildi": base,
           moves: 0, "hareket eder": 0,
-          selectedAvatarId: null, unlockedAvatars: [], earnedAchievements: [], updatedAt: Date.now()
+          selectedAvatarId: null, unlockedAvatars: [], earnedAchievements: [],
+          avatarTabs: [], hintPoints: 50, hintClaimed: [], updatedAt: Date.now()
         }, { merge: true });
       } catch (e) {
         console.warn("Sıfırlama hatası:", e);
@@ -4239,7 +4299,7 @@ window.__regInFlight = true;
 
     // Cihazda tutulan kişisel veriler her hesap için ayrı saklanır.
     const PERSONAL_KEYS = ["cb_hint_state_v1", "caglar_boyu_unlocked_ach_v1",
-      "caglar_boyu_unlocked_avatars_v1", "caglar_boyu_selected_avatar_v1"];
+      "caglar_boyu_unlocked_avatars_v1", "caglar_boyu_selected_avatar_v1", "caglar_boyu_avatar_tabs_v1"];
     function switchLocalAccount(uid) {
       try {
         const owner = localStorage.getItem("cb_owner");
@@ -4278,6 +4338,7 @@ window.__regInFlight = true;
           const snap = await getDoc(doc(db, "oyuncular", user.uid));
           bridge.applySaveData(snap.exists() ? snap.data() : null, user.displayName || user.email.split("@")[0]);
           cloudLoaded = true;
+          window.__FIREBASE_SAVE();
         } catch (e) {
           console.warn("Bulut yükleme hatası:", e);
           bridge.applySaveData(null, user.displayName || user.email.split("@")[0]);
@@ -4291,7 +4352,7 @@ window.__regInFlight = true;
     (() => {
   const HINT_STORAGE_KEY = "cb_hint_state_v1";
   const COST = 5;
-  const TIER_REWARD = { gumus: 5, altin: 10, efsanevi: 20 };
+  const TIER_REWARD = { gumus: 2, altin: 4, efsanevi: 8 };
 
   function loadHintState() {
     try {
@@ -4338,6 +4399,7 @@ window.__regInFlight = true;
   function syncPts() {
     if (ptsEl) ptsEl.textContent = String(hintState.points);
     saveHintState();
+    if (window.__FIREBASE_SAVE) window.__FIREBASE_SAVE();
   }
 
   document.getElementById("btnRecipeHint")?.addEventListener("click", () => {
@@ -4382,6 +4444,16 @@ window.__regInFlight = true;
     resEl.textContent = found;
   });
 
+  window.__HINT_STATE = {
+    get: () => ({ points: hintState.points, claimed: [...claimedSet] }),
+    load: (points, claimed) => {
+      if (typeof points !== "number") return;
+      hintState.points = points;
+      (Array.isArray(claimed) ? claimed : []).forEach(id => claimedSet.add(id));
+      if (ptsEl) ptsEl.textContent = String(points);
+      saveHintState();
+    }
+  };
   window.awardAchievementHintPoints = function (ach) {
     if (!ach?.id || claimedSet.has(ach.id)) return 0;
     const reward = TIER_REWARD[ach.tier] || 0;
