@@ -124,8 +124,8 @@
     .icon-btn.profile { border-color: rgba(245, 158, 11, 0.55); }
     /* Telefon: üst sıradaki butonlar ekrandan taşmasın */
     @media (max-width: 480px) {
-      header { padding-left: 6px; padding-right: 6px; }
-      .header-row { flex-wrap: wrap; justify-content: center; gap: 4px; }
+      .header-row { flex-wrap: wrap; justify-content: space-between; gap: 4px; }
+      .header-right { margin-left: auto; }
       .header-left, .header-right { gap: 3px; }
       .pill-btn { padding: 5px 7px; }
       .icon-btn { width: 29px; height: 31px; }
@@ -1264,6 +1264,7 @@
             <input id="loginPass" type="password" placeholder="Şifreniz" autocomplete="current-password" />
           </div>
           <button id="btnDoLogin" class="btn-sm primary" style="width:100%;padding:9px;font-size:12.5px;">Giriş Yap</button>
+          <button id="btnForgotPass" type="button" style="display:block;width:100%;margin-top:8px;background:none;border:0;color:#fcd34d;font-size:12px;text-decoration:underline;cursor:pointer;">Şifremi unuttum</button>
           <button id="btnResendVerify" class="btn-sm hidden" style="width:100%;padding:7px;font-size:11.5px;margin-top:8px;color:#fde68a;border-color:rgba(251,191,36,0.5);">Onay Mailini Tekrar Gönder</button>
         </div>
 
@@ -2742,7 +2743,7 @@
 
             if (partKeys.length > 0) {
               state.workspaceItems = state.workspaceItems.filter(w => w.uid !== drag.uid);
-              const wsRect = workspace.getBoundingClientRect();
+              const wsRect = document.getElementById("workspace").getBoundingClientRect();
               const baseX = Math.max(20, Math.min(wsRect.width - 100, wsRect.width / 2 - (partKeys.length * 38)));
               const baseY = Math.max(52, Math.min(wsRect.height - 96, wsRect.height / 2 - 34));
               partKeys.forEach((pk, idx) => {
@@ -3993,6 +3994,7 @@
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
       sendEmailVerification,
+      sendPasswordResetEmail,
       signOut,
       onAuthStateChanged,
         updateProfile,
@@ -4204,6 +4206,19 @@ window.__regInFlight = true;
 
     };
 
+    document.getElementById("btnForgotPass")?.addEventListener("click", async () => {
+      const bridge = window.__GAME_STATE_BRIDGE;
+      bridge.clearMsgs();
+      const em = document.getElementById("loginUser").value.trim();
+      if (!em) return bridge.showError("Önce e-posta adresini yaz, sonra 'Şifremi unuttum'a bas.");
+      try {
+        await sendPasswordResetEmail(auth, em);
+        bridge.showInfo("Bu adresle kayıtlı bir hesap varsa şifre yenileme bağlantısı gönderildi. Spam klasörünü de kontrol et.");
+      } catch (err) {
+        bridge.showError(trError(err));
+      }
+    });
+
     window.__FIREBASE_RESEND = async () => {
       const bridge = window.__GAME_STATE_BRIDGE;
       if (!pendingVerifyUser) {
@@ -4217,7 +4232,31 @@ window.__regInFlight = true;
       }
     };
 
+    // Cihazda tutulan kişisel veriler her hesap için ayrı saklanır.
+    const PERSONAL_KEYS = ["cb_hint_state_v1", "caglar_boyu_unlocked_ach_v1",
+      "caglar_boyu_unlocked_avatars_v1", "caglar_boyu_selected_avatar_v1"];
+    function switchLocalAccount(uid) {
+      try {
+        const owner = localStorage.getItem("cb_owner");
+        if (owner === uid) return false;
+        if (owner) {
+          PERSONAL_KEYS.forEach((k) => {
+            const old = localStorage.getItem(k);
+            if (old !== null) localStorage.setItem(k + ":" + owner, old);
+            const mine = localStorage.getItem(k + ":" + uid);
+            if (mine !== null) localStorage.setItem(k, mine);
+            else localStorage.removeItem(k);
+          });
+        }
+        localStorage.setItem("cb_owner", uid);
+        return !!owner; // başka hesaptan geçildiyse sayfa temiz başlamalı
+      } catch (_) {
+        return false;
+      }
+    }
+
     window.__FIREBASE_LOGOUT = async () => {
+      if (saveTimer) await Promise.race([writeProgress(), new Promise(r => setTimeout(r, 3000))]);
       currentUser = null;
       await signOut(auth);
       window.__GAME_STATE_BRIDGE.openAuth();
@@ -4228,6 +4267,7 @@ window.__regInFlight = true;
       if (!bridge) return;
       cloudLoaded = false;
       if (user && user.emailVerified) {
+        if (switchLocalAccount(user.uid)) return location.reload();
         currentUser = user;
         try {
           const snap = await getDoc(doc(db, "oyuncular", user.uid));
