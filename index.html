@@ -177,7 +177,9 @@
       padding: 10px;
       z-index: 60;
     }
-    #panelEras { left: 8px; width: 220px; }
+    #erasList { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin-bottom: 10px; }
+    #erasList.hidden { display: none; }
+    .ach-pts { float: right; margin-left: 6px; font-size: 10px; font-weight: 800; color: #fcd34d; white-space: nowrap; }
     #panelMultiCraft { left: 50%; transform: translateX(-50%); width: 94%; max-width: 440px; }
     #panelWorkshop { right: 8px; width: 180px; text-align: center; padding: 20px; }
 
@@ -931,6 +933,10 @@
       background: rgba(245, 158, 11, 0.14);
     }
 
+    .claim-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .claim-row b { color: #fcd34d; white-space: nowrap; }
+    .claim-btn { border: 0; border-radius: 8px; padding: 7px 14px; background: #f59e0b; color: #020617; font-weight: 800; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+    .claim-all { width: 100%; margin-bottom: 8px; }
     .notif-item, .lb-item {
       padding: 8px 10px;
       border-radius: 8px;
@@ -1163,14 +1169,8 @@
 
   <!-- 2. KATMAN: KONTROL ŞERİDİ -->
   <div class="control-bar">
-    <button id="btnEras" class="ctrl-btn"><span>Çağlar</span><span id="arrowEras" class="ctrl-arrow">▼</span></button>
     <button id="btnMultiCraft" class="ctrl-btn"><span>Çoklu Üretim</span><span id="arrowMultiCraft" class="ctrl-arrow">▼</span></button>
     <button id="btnWorkshop" class="ctrl-btn"><span>Atölye</span><span id="arrowWorkshop" class="ctrl-arrow">▼</span></button>
-
-    <div id="panelEras" class="dropdown hidden">
-      <div style="font-size:11px;font-weight:800;color:#fcd34d;padding-bottom:6px;border-bottom:1px solid #1e293b;margin-bottom:4px;">Çağ Seçimi</div>
-      <div id="erasList"></div>
-    </div>
 
     <div id="panelMultiCraft" class="dropdown hidden">
       <div class="multi-row">
@@ -1296,6 +1296,7 @@
         <button class="modal-close" data-close="modalProgress">✕</button>
       </div>
       <div class="modal-body scroll">
+        <div id="erasList"></div>
         <div id="progressListView" class="progress-grid"></div>
         <div id="progressDetailView" class="detail-view hidden">
           <div id="detailIcon" class="detail-icon"></div>
@@ -1373,7 +1374,7 @@
         <p><strong style="color:#fcd34d;">3. Çoklu Üretim (3–6 Malzeme):</strong> 3 veya daha fazla malzemeli tarifler için üst şeritteki <em>Çoklu Üretim</em> panelini aç. Gerekli öğeleri slotlara sürükleyip <em>Üret</em> butonuna bas.</p>
         <p><strong style="color:#fcd34d;">4. Parçala (🔨):</strong> Tezgahın sol altındaki <em>Parçala</em> alanının üzerine herhangi bir elementi sürükleyip bırakırsan, o elementin üretildiği alt parçalarına ayrılmasını sağlayabilirsin.</p>
         <p><strong style="color:#fcd34d;">5. Temizle &amp; Çöp (🗑️):</strong> Sağ alt köşedeki <em>Temizle</em> butonu tezgahı tek dokunuşla boşaltır. Bir öğeyi sürüklerken aynı yerde <em>Çöp</em> belirir; sadece o öğeyi silmek için üzerine bırakabilirsin.</p>
-        <p><strong style="color:#fcd34d;">6. Koleksiyon &amp; Çağlar:</strong> Sol üstteki <em>📜 (4/668)</em> butonundan koleksiyonunu açıp keşfettiğin öğelerin açıklamalarına ve tariflerine bakabilirsin. <em>Çağlar</em> menüsünden kilidi açılan çağlar arasında geçiş yapabilirsin.</p>
+        <p><strong style="color:#fcd34d;">6. Koleksiyon &amp; Çağlar:</strong> Sol üstteki <em>📜 (4/668)</em> butonundan koleksiyonunu açıp çağ seçerek keşfettiğin öğelerin açıklamalarına ve tariflerine bakabilirsin. <em>Çağlar</em> menüsünden kilidi açılan çağlar arasında geçiş yapabilirsin.</p>
         <p><strong style="color:#fcd34d;">7. Profil, Başarımlar &amp; Sıralama:</strong> <em>Profil (👤)</em> bölümünden madalyalarını, başarımlarını ve açtığın özel profil resimlerini görebilirsin. <em>Sıralama (🏆)</em> ile diğer oyuncularla yarışabilir, <em>Ayarlar (⚙️)</em> kısmından ses, titreşim ve müziği yönetebilirsin.</p>
       </div>
     </div>
@@ -1492,7 +1493,7 @@
           </div>
           <h2>Profil Resmi Seç</h2>
         </div>
-        <div class="modal-body scroll" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="flex-shrink:0;padding:8px 12px;border-bottom:1px solid #333;">
           <div class="avatar-tabs" id="avatarTabs">
             <button class="avatar-tab active" data-av-tab="all">Tümü</button>
             <button class="avatar-tab" data-av-tab="gumus">Gümüş</button>
@@ -1500,9 +1501,13 @@
             <button class="avatar-tab" data-av-tab="efsanevi">Efsanevi</button>
             <button class="avatar-tab" data-av-tab="unlocked">Açılanlar</button>
           </div>
+        </div>
+        <div class="modal-body scroll" style="min-height:0;flex:1;display:flex;flex-direction:column;gap:8px;">
           <div id="avatarGalleryGrid" class="avatar-grid"></div>
+        </div>
+        <div style="flex-shrink:0;display:flex;flex-direction:column;gap:6px;padding:8px 12px;border-top:1px solid #333;">
           <div id="avatarHintBox" class="avatar-hint hidden"></div>
-          <button id="btnSaveAvatar" class="btn-sm primary" style="width:100%;padding:9px;margin-top:4px;font-size:12.5px;">Kaydet / Uygula</button>
+          <button id="btnSaveAvatar" class="btn-sm primary" style="width:100%;padding:9px;font-size:12.5px;">Kaydet / Uygula</button>
         </div>
       </div>
     </div>
@@ -2439,6 +2444,38 @@
         } catch (e) {}
       }
 
+      function pendingRewards() {
+        const hs = window.__HINT_STATE;
+        if (!hs) return [];
+        const claimed = new Set(hs.get().claimed);
+        return ACHIEVEMENTS.filter(a => unlockedAchievements.has(a.id) && !claimed.has(a.id));
+      }
+      function refreshNotifDot() {
+        if (pendingRewards().length) document.getElementById("notifDot").classList.remove("hidden");
+      }
+      function renderNotifs() {
+        const list = document.getElementById("notifList");
+        const pending = pendingRewards();
+        const pts = a => window.__TIER_REWARD[a.tier];
+        let html = "";
+        if (pending.length > 1) {
+          html += `<button type="button" class="claim-btn claim-all" data-claim="all">Tümünü Al (+${pending.reduce((t, a) => t + pts(a), 0)} puan)</button>`;
+        }
+        html += pending.map(a => `<div class="notif-item claim-row"><span>🏅 ${a.name} <b>+${pts(a)} puan</b></span><button type="button" class="claim-btn" data-claim="${a.id}">Al</button></div>`).join("");
+        html += state.notifications.map(n => `<div class="notif-item">${n}</div>`).join("");
+        list.innerHTML = html;
+      }
+      document.getElementById("notifList").addEventListener("click", e => {
+        const btn = e.target.closest("[data-claim]");
+        if (!btn) return;
+        pendingRewards()
+          .filter(a => btn.dataset.claim === "all" || a.id === btn.dataset.claim)
+          .forEach(a => window.awardAchievementHintPoints(a));
+        playTone(620, "triangle", 0.2);
+        renderNotifs();
+        if (!pendingRewards().length) document.getElementById("notifDot").classList.add("hidden");
+      });
+
       function addNotif(msg) {
         state.notifications.unshift(msg);
         if (state.notifications.length > 40) state.notifications.pop();
@@ -2498,16 +2535,12 @@
           const btn = document.createElement("button");
           btn.disabled = !unlocked;
           btn.className = "era-item" + (state.currentEra === era.id ? " active" : "");
-          btn.innerHTML = `<span>${era.icon} ${era.name}</span><span style="font-size:10px;">${unlocked ? (state.currentEra === era.id ? "Aktif" : "Seç") : "🔒 Kilitli"}</span>`;
+          btn.innerHTML = `<span>${era.icon} ${era.name}</span>${unlocked ? "" : "<span>🔒</span>"}`;
           if (unlocked) {
             btn.addEventListener("click", () => {
               state.currentEra = era.id;
-              state.invEra = era.id;
-              invEraLabel.textContent = `${era.icon} ${era.name}`;
-              closeTopPanels();
-              // (bildirim şimdilik sadece başarımlar için)
               updateStats();
-              renderInventory();
+              renderProgressGrid();
               renderEras();
             });
           }
@@ -2963,22 +2996,14 @@
       });
 
       // ÜST KONTROL PANELLERİ
-      const panelEras = document.getElementById("panelEras");
       const panelMulti = document.getElementById("panelMultiCraft");
       const panelWork = document.getElementById("panelWorkshop");
       function closeTopPanels() {
-        panelEras.classList.add("hidden");
         panelMulti.classList.add("hidden");
         panelWork.classList.add("hidden");
-        document.getElementById("arrowEras").textContent = "▼";
         document.getElementById("arrowMultiCraft").textContent = "▼";
         document.getElementById("arrowWorkshop").textContent = "▼";
       }
-      document.getElementById("btnEras").addEventListener("click", () => {
-        const open = panelEras.classList.contains("hidden");
-        closeTopPanels();
-        if (open) { panelEras.classList.remove("hidden"); document.getElementById("arrowEras").textContent = "▲"; renderEras(); }
-      });
       document.getElementById("btnMultiCraft").addEventListener("click", () => {
         const open = panelMulti.classList.contains("hidden");
         closeTopPanels();
@@ -3004,8 +3029,14 @@
       const listView = document.getElementById("progressListView");
       const detailView = document.getElementById("progressDetailView");
       document.getElementById("btnProgress").addEventListener("click", () => {
+        renderEras();
+        renderProgressGrid();
+        openModal("modalProgress");
+      });
+      function renderProgressGrid() {
         listView.classList.remove("hidden");
         detailView.classList.add("hidden");
+        document.getElementById("erasList").classList.remove("hidden");
         listView.innerHTML = "";
         ALL_DATA.filter(i => i.era === state.currentEra).forEach(item => {
           const found = state.discovered.has(item.key);
@@ -3020,21 +3051,23 @@
               document.getElementById("detailDesc").textContent = item.desc;
               document.getElementById("detailRecipe").textContent = `Üretim: ${item.recipe}`;
               listView.classList.add("hidden");
+              document.getElementById("erasList").classList.add("hidden");
               detailView.classList.remove("hidden");
             });
           }
           listView.appendChild(btn);
         });
-        openModal("modalProgress");
-      });
+      }
       document.getElementById("btnDetailBack").addEventListener("click", () => {
+        document.getElementById("erasList").classList.remove("hidden");
         detailView.classList.add("hidden");
         listView.classList.remove("hidden");
       });
 
       document.getElementById("btnNotif").addEventListener("click", () => {
         document.getElementById("notifDot").classList.add("hidden");
-        document.getElementById("notifList").innerHTML = state.notifications.length ? state.notifications.map(n => `<div class="notif-item">${n}</div>`).join("") : "";
+        renderNotifs();
+        refreshNotifDot();
         openModal("modalNotif");
       });
       // AYARLAR & TOGGLE KONTROLLERİ
@@ -3838,23 +3871,14 @@
             }
           });
         }
-        // Puan her başarım için yalnızca bir kez verilir
-        if (window.awardAchievementHintPoints) {
-          ACHIEVEMENTS.forEach(a => {
-            if (unlockedAchievements.has(a.id)) window.awardAchievementHintPoints(a);
-          });
-        }
         updateAchCounter();
+        refreshNotifDot();
         if (!fresh.length) return;
         saveJsonSet(ACH_STORAGE_KEY, unlockedAchievements);
         saveJsonSet(AV_STORAGE_KEY, unlockedAvatars);
         if (window.__FIREBASE_SAVE) window.__FIREBASE_SAVE();
-        if (silent) {
-          addNotif(`🏅 ${fresh.length} başarım açıldı`);
-          return;
-        }
+        if (silent) return;
         fresh.forEach(a => {
-          addNotif(`🏅 Başarım açıldı: ${a.name} (+Yeni Profil Resmi)`);
           unlockQueue.push(a);
         });
         playTone(780, "triangle", 0.25);
@@ -3874,7 +3898,7 @@
           <div class="ach-card earned ${a.tier}">
             ${MEDAL_ICONS[a.id] || a.medalSvg}
             <div style="flex:1;min-width:0;">
-              <div style="font-size:12px;font-weight:800;color:#f8fafc;">${a.name}</div>
+              <div style="font-size:12px;font-weight:800;color:#f8fafc;">${a.name}<span class="ach-pts">+${window.__TIER_REWARD?.[a.tier] ?? ""} puan</span></div>
               <div style="font-size:10px;color:#cbd5e1;">${a.tierName} • ${a.medalDesc}</div>
             </div>
           </div>
@@ -3897,7 +3921,7 @@
       <div class="ach-card ${isUnlocked ? "earned " + a.tier : "locked"}">
         ${MEDAL_ICONS[a.id] || a.medalSvg}
         <div style="flex:1;min-width:0;">
-                 <div style="font-size:12px;font-weight:800;color:${isUnlocked ? "#fde047" : "#f8fafc"};"><span style="opacity:0.65;margin-right:4px;">${i + 1}.</span>${a.name}</div>
+                 <div style="font-size:12px;font-weight:800;color:${isUnlocked ? "#fde047" : "#f8fafc"};"><span style="opacity:0.65;margin-right:4px;">${i + 1}.</span>${a.name}<span class="ach-pts">+${window.__TIER_REWARD?.[a.tier] ?? ""} puan</span></div>
 
           <div style="font-size:10px;color:#cbd5e1;">${a.requirement}</div>
         </div>
@@ -4368,6 +4392,7 @@ window.__regInFlight = true;
   const HINT_STORAGE_KEY = "cb_hint_state_v1";
   const COST = 5;
   const TIER_REWARD = { gumus: 2, altin: 4, efsanevi: 8 };
+  window.__TIER_REWARD = TIER_REWARD;
 
   function loadHintState() {
     try {
