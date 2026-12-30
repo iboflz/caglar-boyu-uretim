@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Create firebase.json
         run: |
-          echo '{"hosting":{"public":".","ignore":["firebase.json","**/.*","**/node_modules/**"]}}' > firebase.json
+          echo '{"hosting":{"public":".","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"**","headers":[{"key":"Cache-Control","value":"no-cache"}]}]}}' > firebase.json
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
