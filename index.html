@@ -2590,6 +2590,7 @@
       }
       // Yeni sürümde listenin EN BAŞINA kısa bir satır ekle
       const UPDATES = [
+        { id: "2026-12-30-6", text: "Envanterde element seçince arama kutusu temizleniyor." },
         { id: "2026-12-30-5", text: "Envanter artık sadece yukarı aşağı kayıyor." },
         { id: "2026-12-30-4", text: "Oyuna İngilizce dil seçeneği eklendi (Ayarlar > Dil)." },
         { id: "2026-12-30-3", text: "Şifreni görebilmen için göz işareti eklendi." },
@@ -2763,6 +2764,10 @@
           btn.addEventListener("click", () => {
             state.invSelected[item.key] = (state.invSelected[item.key] || 0) + 1;
             playTone(440, "sine", 0.05);
+            if (state.invFilter) {
+              state.invFilter = "";
+              document.getElementById("invSearchInput").value = "";
+            }
             renderInventory();
           });
           grid.appendChild(btn);
@@ -4250,7 +4255,7 @@
   </script>
   <audio id="bgAudio" loop style="display:none;"></audio>
 
-  <script src="lang.js?v=2"></script>
+  <script src="lang.js?v=3"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
