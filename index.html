@@ -4023,6 +4023,8 @@
         };
       }
 
+      window.__ACH_LIST = ACHIEVEMENTS;
+
       function checkAchievements(silent) {
         const fresh = [];
         let again = true;
@@ -4600,12 +4602,18 @@ window.__regInFlight = true;
     // Geçici test: tek bir hesapta tüm elementleri bir kez açar, eski ilerleme testBackup alanında saklanır
     async function testUnlock(user, data) {
       try {
-        if (data?.testUnlock) return data;
+        if (data?.testUnlockAch) return data;
         const bytes = new TextEncoder().encode(String(user.email || "").toLowerCase());
         const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), b => b.toString(16).padStart(2, "0")).join("");
         if (hash !== "cb855cf2032721f28d00e190903c6f3f2f1831a239a23d73f7202ed4aa871831") return data;
         const all = window.__HINT_DATA__.ALL_DATA.map(i => i.key);
-        const patch = { testUnlock: true, testBackup: JSON.stringify(data), discovered: all, kesfedildi: all };
+        const ach = window.__ACH_LIST;
+        const patch = {
+          testUnlock: true, testUnlockAch: true, discovered: all, kesfedildi: all,
+          earnedAchievements: ach.map(a => a.id),
+          unlockedAvatars: [...new Set([...(data?.unlockedAvatars || []), ...ach.map(a => a.avatarId)])]
+        };
+        if (!data?.testUnlock) patch.testBackup = JSON.stringify(data);
         await setDoc(doc(db, "oyuncular", user.uid), patch, { merge: true });
         return { ...data, ...patch };
       } catch (e) {
