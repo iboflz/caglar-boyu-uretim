@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Çağlar Boyu Üretim — Tüm Çağlar (668 Öğe)</title>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="Çağlar" />
   <style>
     * {
       box-sizing: border-box;
@@ -1153,6 +1157,9 @@
   #guideDots { color:#f59e0b; font-size:11px; }
   #guideNext { width:100%; }
   .guide-skip { background:none; border:none; color:#94a3b8; font-size:12px; }
+  .feedback-text { width:100%; background:#1f1f1f; color:#f8fafc; border:1px solid #444; border-radius:8px; padding:9px; font:inherit; font-size:16px; resize:none; user-select:text; -webkit-user-select:text; }
+  .admin-item { border:1px solid #333; background:#1f1f1f; border-radius:8px; padding:8px 10px; font-size:12.5px; color:#f8fafc; white-space:pre-wrap; word-break:break-word; flex-shrink:0; }
+  .admin-item small { display:block; color:#94a3b8; font-size:10.5px; margin-bottom:3px; }
 </style>
 </head>
 <body>
@@ -1174,6 +1181,7 @@
             !
             <span id="notifDot" class="notif-dot hidden"></span>
           </button>
+          <button id="btnAdmin" class="icon-btn hidden" title="Geliştirici Paneli">🛠️</button>
           <button id="btnRecipeHint" class="icon-btn" type="button" title="Tarif İpucu">🔍i</button>
           <button id="btnSettings" class="icon-btn" title="Ayarlar">⚙️</button>
           <button id="btnHelp" class="icon-btn help" title="Nasıl Oynanır">?</button>
@@ -1376,6 +1384,24 @@
   </div>
 
     <!-- MODAL: NASIL OYNANIR -->
+  <div id="modalFeedback" class="modal-backdrop hidden" style="z-index:8500;">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-head"><h2>💬 Geri Bildirim</h2><button class="modal-close" data-close="modalFeedback">✕</button></div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:8px;">
+        <textarea id="feedbackText" class="feedback-text" maxlength="500" rows="5" placeholder="Hata, öneri, aklına ne gelirse yaz..."></textarea>
+        <button type="button" id="btnSendFeedback" class="btn-sm primary">Gönder</button>
+        <div id="feedbackMsg" style="font-size:12px;color:#fde68a;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalAdmin" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-head"><h2>🛠️ Geliştirici Paneli</h2><button class="modal-close" data-close="modalAdmin">✕</button></div>
+      <div class="modal-body scroll" id="adminList" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+  </div>
+
   <div id="modalGuide" class="modal-backdrop hidden" style="z-index:9000;">
     <div class="modal-box" style="max-width:340px;">
       <div class="modal-body guide-body">
@@ -1507,10 +1533,10 @@
               <span>🖼️ Profil Resmi Değiştir</span>
               <span style="color:#fcd34d;font-size:12px;">›</span>
             </button>
-            <button class="medal-era-btn" data-prof-action="Geri Bildirim" style="opacity:0.7;">
-  <span>💬 Geri Bildirim</span>
-  <span style="color:#fcd34d;font-size:11px;">Yakında</span>
-</button>
+            <button class="medal-era-btn" data-prof-action="Geri Bildirim">
+              <span>💬 Geri Bildirim</span>
+              <span style="color:#fcd34d;font-size:12px;">›</span>
+            </button>
 
           </div>
 
@@ -2534,7 +2560,15 @@
         return ACHIEVEMENTS.filter(a => unlockedAchievements.has(a.id) && !claimed.has(a.id));
       }
       function refreshNotifDot() {
-        if (pendingRewards().length) document.getElementById("notifDot").classList.remove("hidden");
+        if (pendingRewards().length || hasUnseenUpdate()) document.getElementById("notifDot").classList.remove("hidden");
+      }
+      // Yeni sürümde listenin EN BAŞINA kısa bir satır ekle
+      const UPDATES = [
+        { id: "2026-12-30-2", text: "Yeni oyun ikonu ve Geri Bildirim eklendi." },
+        { id: "2026-12-30-1", text: "Rozetler, başlangıç rehberi ve başarım puanı için Al butonu geldi." }
+      ];
+      function hasUnseenUpdate() {
+        try { return localStorage.getItem("cb_seen_update") !== UPDATES[0].id; } catch (e) { return false; }
       }
       function renderNotifs() {
         const list = document.getElementById("notifList");
@@ -2546,7 +2580,8 @@
         }
         html += pending.map(a => `<div class="notif-item claim-row"><span>🏅 ${a.name} <b>+${pts(a)} puan</b></span><button type="button" class="claim-btn" data-claim="${a.id}">Al</button></div>`).join("");
         html += state.notifications.map(n => `<div class="notif-item">${n}</div>`).join("");
-        list.innerHTML = html || '<div class="notif-empty">🔔 Henüz bildirim yok.</div>';
+        html += UPDATES.map(u => `<div class="notif-item">📢 <b>Güncellendi:</b> ${u.text}</div>`).join("");
+        list.innerHTML = html;
       }
       document.getElementById("notifList").addEventListener("click", e => {
         const btn = e.target.closest("[data-claim]");
@@ -2556,7 +2591,7 @@
           .forEach(a => window.awardAchievementHintPoints(a));
         playTone(620, "triangle", 0.2);
         renderNotifs();
-        if (!pendingRewards().length) document.getElementById("notifDot").classList.add("hidden");
+        if (!pendingRewards().length && !hasUnseenUpdate()) document.getElementById("notifDot").classList.add("hidden");
       });
 
       function addNotif(msg) {
@@ -3154,6 +3189,7 @@
       document.getElementById("btnNotif").addEventListener("click", () => {
         document.getElementById("notifDot").classList.add("hidden");
         renderNotifs();
+        try { localStorage.setItem("cb_seen_update", UPDATES[0].id); } catch (e) {}
         refreshNotifDot();
         openModal("modalNotif");
       });
@@ -4129,7 +4165,9 @@
       openAvatarGallery();
       return;
       } else if (act === "Geri Bildirim") {
-  profileSettingsMsg.textContent = "Geri bildirim şu an hazırlık aşamasında.";
+  profileSettingsMsg.textContent = "";
+      document.getElementById("feedbackMsg").textContent = "";
+      openModal("modalFeedback");
   profileSettingsMsg.classList.remove("hidden");
   return;
 
@@ -4202,7 +4240,12 @@
   getDoc,
   setDoc,
   collection,
-  getDocs
+  getDocs,
+  addDoc,
+  query,
+  orderBy,
+  limit,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -4453,6 +4496,63 @@ window.__regInFlight = true;
       }
     }
 
+    // Geri bildirim + geliştirici paneli (yetkiyi Firestore kuralları korur)
+    async function checkAdmin(user) {
+      const btn = document.getElementById("btnAdmin");
+      btn.classList.add("hidden");
+      document.getElementById("adminList").textContent = "";
+      if (!user) return;
+      try {
+        const snap = await getDoc(doc(db, "adminler", user.uid));
+        if (snap.exists() && currentUser === user) btn.classList.remove("hidden");
+      } catch (e) {}
+    }
+    document.getElementById("btnSendFeedback").addEventListener("click", async () => {
+      const box = document.getElementById("feedbackText");
+      const msg = document.getElementById("feedbackMsg");
+      const send = document.getElementById("btnSendFeedback");
+      const text = box.value.trim();
+      if (!text) { msg.textContent = "Önce bir şeyler yaz."; return; }
+      if (!currentUser) { msg.textContent = "Göndermek için giriş yapmalısın."; return; }
+      send.disabled = true;
+      msg.textContent = "Gönderiliyor...";
+      try {
+        await addDoc(collection(db, "geribildirim"), {
+          uid: currentUser.uid,
+          name: currentUser.displayName || "İsimsiz",
+          text,
+          createdAt: serverTimestamp()
+        });
+        box.value = "";
+        msg.textContent = "Teşekkürler, mesajın ulaştı.";
+      } catch (e) {
+        console.warn("Geri bildirim hatası:", e);
+        msg.textContent = "Gönderilemedi, biraz sonra tekrar dene.";
+      }
+      send.disabled = false;
+    });
+    document.getElementById("btnAdmin").addEventListener("click", async () => {
+      const list = document.getElementById("adminList");
+      list.textContent = "Yükleniyor...";
+      document.getElementById("modalAdmin").classList.remove("hidden");
+      try {
+        const snap = await getDocs(query(collection(db, "geribildirim"), orderBy("createdAt", "desc"), limit(100)));
+        list.textContent = snap.docs.length ? "" : "Henüz mesaj yok.";
+        snap.docs.forEach(d => {
+          const m = d.data();
+          const item = document.createElement("div");
+          item.className = "admin-item";
+          const head = document.createElement("small");
+          head.textContent = `${m.name || "İsimsiz"} • ${m.createdAt?.toDate ? m.createdAt.toDate().toLocaleString("tr-TR") : ""}`;
+          item.append(head, String(m.text || ""));
+          list.appendChild(item);
+        });
+      } catch (e) {
+        console.warn("Panel hatası:", e);
+        list.textContent = "Mesajlar okunamadı. Firestore kurallarını kontrol et.";
+      }
+    });
+
     window.__FIREBASE_LOGOUT = async () => {
       if (saveTimer) await Promise.race([writeProgress(), new Promise(r => setTimeout(r, 3000))]);
       currentUser = null;
@@ -4464,9 +4564,11 @@ window.__regInFlight = true;
       const bridge = window.__GAME_STATE_BRIDGE;
       if (!bridge) return;
       cloudLoaded = false;
+      checkAdmin(null);
       if (user && user.emailVerified) {
         if (switchLocalAccount(user.uid)) return location.reload();
         currentUser = user;
+        checkAdmin(user);
         try {
           const snap = await getDoc(doc(db, "oyuncular", user.uid));
           bridge.applySaveData(snap.exists() ? snap.data() : null, user.displayName || user.email.split("@")[0]);
