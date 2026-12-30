@@ -1160,6 +1160,9 @@
   .feedback-text { width:100%; background:#1f1f1f; color:#f8fafc; border:1px solid #444; border-radius:8px; padding:9px; font:inherit; font-size:16px; resize:none; user-select:text; -webkit-user-select:text; }
   .admin-item { border:1px solid #333; background:#1f1f1f; border-radius:8px; padding:8px 10px; font-size:12.5px; color:#f8fafc; white-space:pre-wrap; word-break:break-word; flex-shrink:0; }
   .admin-item small { display:block; color:#94a3b8; font-size:10.5px; margin-bottom:3px; }
+  .pass-wrap { position:relative; }
+  .pass-wrap input { width:100%; padding-right:44px !important; }
+  .pass-eye { position:absolute; right:2px; top:50%; transform:translateY(-50%); width:40px; height:34px; background:none; border:none; font-size:16px; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -1286,7 +1289,10 @@
           </div>
           <div class="auth-field">
             <label for="loginPass">Şifre</label>
-            <input id="loginPass" type="password" placeholder="Şifreniz" autocomplete="current-password" />
+            <div class="pass-wrap">
+              <input id="loginPass" type="password" placeholder="Şifreniz" autocomplete="current-password" />
+              <button type="button" class="pass-eye" aria-label="Şifreyi göster">👁️</button>
+            </div>
           </div>
           <button id="btnDoLogin" class="btn-sm primary" style="width:100%;padding:9px;font-size:12.5px;">Giriş Yap</button>
           <button id="btnForgotPass" type="button" style="display:block;width:100%;margin-top:8px;background:none;border:0;color:#fcd34d;font-size:12px;text-decoration:underline;cursor:pointer;">Şifremi unuttum</button>
@@ -1305,7 +1311,10 @@
           </div>
           <div class="auth-field">
             <label for="regPass">Şifre</label>
-            <input id="regPass" type="password" placeholder="En az 6 karakter" autocomplete="new-password" />
+            <div class="pass-wrap">
+              <input id="regPass" type="password" placeholder="En az 6 karakter" autocomplete="new-password" />
+              <button type="button" class="pass-eye" aria-label="Şifreyi göster">👁️</button>
+            </div>
           </div>
           <button id="btnDoRegister" class="btn-sm primary" style="width:100%;padding:9px;font-size:12.5px;">Kayıt Ol ve Onay Maili Gönder</button>
         </div>
@@ -2475,6 +2484,17 @@
         playOk: () => playTone(580, "triangle", 0.14)
       };
 
+      // Şifreyi göster / gizle
+      document.querySelectorAll(".pass-eye").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const input = btn.previousElementSibling;
+          const show = input.type === "password";
+          input.type = show ? "text" : "password";
+          btn.textContent = show ? "🙈" : "👁️";
+          btn.setAttribute("aria-label", show ? "Şifreyi gizle" : "Şifreyi göster");
+        });
+      });
+
       document.getElementById("btnDoLogin").addEventListener("click", () => {
         if (window.__FIREBASE_LOGIN) window.__FIREBASE_LOGIN();
       });
@@ -2564,6 +2584,7 @@
       }
       // Yeni sürümde listenin EN BAŞINA kısa bir satır ekle
       const UPDATES = [
+        { id: "2026-12-30-3", text: "Şifreni görebilmen için göz işareti eklendi." },
         { id: "2026-12-30-2", text: "Yeni oyun ikonu ve Geri Bildirim eklendi." },
         { id: "2026-12-30-1", text: "Rozetler, başlangıç rehberi ve başarım puanı için Al butonu geldi." }
       ];
