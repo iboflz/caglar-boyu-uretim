@@ -2909,6 +2909,21 @@
 
       // ENVANTER BUTONLARI
       const invDrawer = document.getElementById("inventoryDrawer");
+      // Çoklu Üretim açıkken envanter panelin altından başlar
+      const multiEl = document.getElementById("panelMultiCraft");
+      function fitInventory() {
+        invDrawer.style.top = "";
+        const m = multiEl.getBoundingClientRect();
+        const d = invDrawer.getBoundingClientRect();
+        if (!m.height || !d.height) return;
+        const overlaps = m.left < d.right && m.right > d.left && m.bottom + 6 > d.top;
+        if (overlaps) invDrawer.style.top = (invDrawer.offsetTop + m.bottom + 6 - d.top) + "px";
+      }
+      const fitObserver = new ResizeObserver(fitInventory);
+      fitObserver.observe(multiEl);
+      fitObserver.observe(invDrawer);
+      window.addEventListener("resize", fitInventory);
+
       document.getElementById("btnToggleInventory").addEventListener("click", () => {
         invDrawer.classList.toggle("hidden");
         renderInventory();
